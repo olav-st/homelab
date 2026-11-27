@@ -1,0 +1,11 @@
+apiVersion: v1alpha1
+kind: BridgeConfig
+name: br0
+links:
+    - enp2s0
+addresses:
+    - address: 192.168.0.190/24
+routes:
+    - gateway: 192.168.0.1
+stp:
+    enabled: true

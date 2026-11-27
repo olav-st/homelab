@@ -1,0 +1,6 @@
+apiVersion: v1alpha1
+kind: UdevRulesConfig
+rules:
+    # Prevents USB devices that are passed through to KubeVirt VMs from autosuspending
+    - 'ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="10c4", ATTR{idProduct}=="ea60", TEST=="power/control", ATTR{power/control}="on"'
+    - 'ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0026", TEST=="power/control", ATTR{power/control}="on"'

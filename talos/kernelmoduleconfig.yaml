@@ -1,0 +1,11 @@
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: vfio
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: vfio_iommu_type1
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: vfio_pci

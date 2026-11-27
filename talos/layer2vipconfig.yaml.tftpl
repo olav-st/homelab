@@ -1,0 +1,6 @@
+%{ if machine_type == "controlplane" }
+apiVersion: v1alpha1
+kind: Layer2VIPConfig
+name: ${cluster_vip}
+link: enp2s0
+%{ endif }

@@ -1,0 +1,14 @@
+apiVersion: v1alpha1
+kind: KubeAuthenticationConfig
+configuration:
+  apiVersion: apiserver.config.k8s.io/v1beta1
+  kind: AuthenticationConfiguration
+  jwt:
+    - issuer:
+        url: https://keycloak.homelab.olav.ninja/realms/homelab
+        audiences:
+          - kubectl
+      claimMappings:
+        username:
+          claim: sub
+          prefix: "oidc:"

@@ -16,22 +16,27 @@ data "talos_machine_configuration" "this" {
   cluster_endpoint = "https://${var.cluster_vip}:6443"
   machine_type     = each.value.type
   machine_secrets  = talos_machine_secrets.this.machine_secrets
-  config_patches = [
-    templatefile("talos/machineconfig.yaml.tftpl", {
-      hostname        = each.key
-      machine_type    = each.value.type
-      cluster_vip     = var.cluster_vip
-      install_disk    = each.value.install_disk
-      inline_manifests = [
-        {
-          name     = "cilium-install"
-          contents = templatefile("talos/cilium-install.yaml.tftpl", {})
-        }
-      ]
-    }),
-    file("talos/uservolumeconfig.yaml"),
-    file("talos/pcidriverrebindconfig.yaml"),
-  ]
+  config_patches = concat(
+    [
+      templatefile("talos/hostnameconfig.yaml.tftpl", {
+        hostname = each.key
+      }),
+      templatefile("talos/layer2vipconfig.yaml.tftpl", {
+        machine_type = each.value.type
+        cluster_vip  = var.cluster_vip
+      }),
+      templatefile("talos/unattendedinstallconfig.yaml.tftpl", {
+        install_disk = each.value.install_disk
+      }),
+      templatefile("talos/kubeinlinemanifestsconfig.yaml.tftpl", {
+        inline_manifests = templatefile("talos/cilium-install.yaml.tftpl", {})
+      })
+    ],
+    [
+      for f in sort(fileset("${path.module}/talos", "*.yaml")) :
+      file("${path.module}/talos/${f}")
+    ]
+  )
 }
 
 resource "talos_machine" "this" {
