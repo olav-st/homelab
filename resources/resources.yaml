@@ -19449,7 +19449,7 @@ spec:
   bypathMode: single
   denyIDs: ""
   enableMonitoring: false
-  image: intel/intel-gpu-plugin:0.37.1
+  image: intel/intel-gpu-plugin:0.37.3
   logLevel: 2
   monitoringMode: single
   nodeSelector:
