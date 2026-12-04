@@ -9365,7 +9365,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: nextcloud
     app.kubernetes.io/version: 35.0.3
-    helm.sh/chart: nextcloud-9.4.5
+    helm.sh/chart: nextcloud-9.4.6
   name: nextcloud-config
   namespace: nextcloud
 ---
@@ -9383,7 +9383,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: nextcloud
     app.kubernetes.io/version: 35.0.3
-    helm.sh/chart: nextcloud-9.4.5
+    helm.sh/chart: nextcloud-9.4.6
   name: nextcloud-phpconfig
   namespace: nextcloud
 ---
@@ -10952,7 +10952,7 @@ metadata:
     app.kubernetes.io/monitor: enabled
     app.kubernetes.io/name: nextcloud
     app.kubernetes.io/version: 35.0.3
-    helm.sh/chart: nextcloud-9.4.5
+    helm.sh/chart: nextcloud-9.4.6
   name: nextcloud
   namespace: nextcloud
 spec:
@@ -15123,7 +15123,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: nextcloud
     app.kubernetes.io/version: 35.0.3
-    helm.sh/chart: nextcloud-9.4.5
+    helm.sh/chart: nextcloud-9.4.6
   name: nextcloud
   namespace: nextcloud
 spec:
@@ -20193,7 +20193,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: nextcloud
     app.kubernetes.io/version: 35.0.3
-    helm.sh/chart: nextcloud-9.4.5
+    helm.sh/chart: nextcloud-9.4.6
   name: nextcloud
   namespace: nextcloud
 spec:
