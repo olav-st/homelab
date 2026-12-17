@@ -14771,7 +14771,7 @@ spec:
                 secretKeyRef:
                   key: password
                   name: netbird-turn-credentials
-          image: netbirdio/management:0.83.2
+          image: netbirdio/management:0.85.1
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -14854,7 +14854,7 @@ spec:
                 secretKeyRef:
                   key: NB_EXPOSED_ADDRESS
                   name: netbird-relay-secret
-          image: netbirdio/relay:0.83.2
+          image: netbirdio/relay:0.85.1
           imagePullPolicy: IfNotPresent
           livenessProbe:
             initialDelaySeconds: 5
@@ -14912,7 +14912,7 @@ spec:
             - info
             - --log-file
             - console
-          image: netbirdio/signal:0.83.2
+          image: netbirdio/signal:0.85.1
           imagePullPolicy: IfNotPresent
           livenessProbe:
             initialDelaySeconds: 5
@@ -14977,7 +14977,7 @@ spec:
             - --cluster-name=cluster
             - --cluster-dns=svc.cluster.local
             - --netbird-api-key=$(NB_API_KEY)
-            - --netbird-client-image=netbirdio/netbird:0.83.2-rootless
+            - --netbird-client-image=netbirdio/netbird:0.85.1-rootless
           env:
             - name: POD_NAMESPACE
               valueFrom:
@@ -15072,7 +15072,7 @@ spec:
               value: :8443
             - name: NB_PROXY_HEALTH_ADDRESS
               value: :8080
-          image: netbirdio/reverse-proxy:0.83.2
+          image: netbirdio/reverse-proxy:0.85.1
           livenessProbe:
             failureThreshold: 3
             httpGet:
