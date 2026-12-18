@@ -106,7 +106,7 @@ kind: Namespace
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: kube-system
 ---
 apiVersion: v1
@@ -1126,7 +1126,7 @@ kind: Role
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-config-agent
   namespace: kube-system
 rules:
@@ -1144,7 +1144,7 @@ kind: Role
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-operator-tlsinterception-secrets
   namespace: kube-system
 rules:
@@ -1163,7 +1163,7 @@ kind: Role
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-operator-ztunnel
   namespace: kube-system
 rules:
@@ -1191,7 +1191,7 @@ kind: Role
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-tlsinterception-secrets
   namespace: kube-system
 rules:
@@ -1209,7 +1209,7 @@ kind: Role
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: hubble-generate-certs
   namespace: kube-system
 rules:
@@ -2751,7 +2751,7 @@ kind: ClusterRole
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium
 rules:
   - apiGroups:
@@ -2868,7 +2868,7 @@ kind: ClusterRole
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-operator
 rules:
   - apiGroups:
@@ -4142,7 +4142,7 @@ kind: ClusterRole
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: hubble-ui
 rules:
   - apiGroups:
@@ -6875,7 +6875,7 @@ kind: RoleBinding
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-config-agent
   namespace: kube-system
 roleRef:
@@ -6892,7 +6892,7 @@ kind: RoleBinding
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-operator-tlsinterception-secrets
   namespace: kube-system
 roleRef:
@@ -6909,7 +6909,7 @@ kind: RoleBinding
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-operator-ztunnel
   namespace: kube-system
 roleRef:
@@ -6926,7 +6926,7 @@ kind: RoleBinding
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-tlsinterception-secrets
   namespace: kube-system
 roleRef:
@@ -6943,7 +6943,7 @@ kind: RoleBinding
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: hubble-generate-certs
   namespace: kube-system
 roleRef:
@@ -7348,7 +7348,7 @@ kind: ClusterRoleBinding
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -7364,7 +7364,7 @@ kind: ClusterRoleBinding
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: cilium-operator
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -7503,7 +7503,7 @@ kind: ClusterRoleBinding
 metadata:
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
   name: hubble-ui
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -10582,7 +10582,7 @@ metadata:
   labels:
     app.kubernetes.io/name: cilium-envoy
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     io.cilium/app: proxy
     k8s-app: cilium-envoy
   name: cilium-envoy
@@ -10604,7 +10604,7 @@ metadata:
   labels:
     app.kubernetes.io/name: hubble-peer
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: cilium
   name: hubble-peer
   namespace: kube-system
@@ -10624,7 +10624,7 @@ metadata:
   labels:
     app.kubernetes.io/name: hubble-relay
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: hubble-relay
   name: hubble-relay
   namespace: kube-system
@@ -10643,7 +10643,7 @@ metadata:
   labels:
     app.kubernetes.io/name: hubble-ui
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: hubble-ui
   name: hubble-ui
   namespace: kube-system
@@ -13698,7 +13698,7 @@ metadata:
   labels:
     app.kubernetes.io/name: cilium-operator
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     io.cilium/app: operator
     name: cilium-operator
   name: cilium-operator
@@ -13722,7 +13722,7 @@ spec:
       labels:
         app.kubernetes.io/name: cilium-operator
         app.kubernetes.io/part-of: cilium
-        helm.sh/chart: cilium-1.20.5
+        helm.sh/chart: cilium-1.20.6
         io.cilium/app: operator
         name: cilium-operator
     spec:
@@ -13757,7 +13757,7 @@ spec:
                   key: debug
                   name: cilium-config
                   optional: true
-          image: quay.io/cilium/operator-generic:v1.20.5@sha256:c6e7de6665aa9701db86c4fe46828a75a0d167afe084a9ffb5bce34b2c4fa8c4
+          image: quay.io/cilium/operator-generic:v1.20.6@sha256:f921e4fa5085f5b9f4d58778e41abe523c67ddc06903968c28554506fb37ad6c
           imagePullPolicy: IfNotPresent
           livenessProbe:
             httpGet:
@@ -13831,7 +13831,7 @@ metadata:
   labels:
     app.kubernetes.io/name: hubble-relay
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: hubble-relay
   name: hubble-relay
   namespace: kube-system
@@ -13851,7 +13851,7 @@ spec:
       labels:
         app.kubernetes.io/name: hubble-relay
         app.kubernetes.io/part-of: cilium
-        helm.sh/chart: cilium-1.20.5
+        helm.sh/chart: cilium-1.20.6
         k8s-app: hubble-relay
     spec:
       affinity:
@@ -13867,7 +13867,7 @@ spec:
             - serve
           command:
             - hubble-relay
-          image: quay.io/cilium/hubble-relay:v1.20.5@sha256:d0b3f5b944adc4a79f82ac51bcdc2d723b734c2c97872d8551626ad48b3c5538
+          image: quay.io/cilium/hubble-relay:v1.20.6@sha256:7fbe96cdbc3662a598a8dfb3e547f877822402a108b617d757041d0f1a0166b6
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 12
@@ -13950,7 +13950,7 @@ metadata:
   labels:
     app.kubernetes.io/name: hubble-ui
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: hubble-ui
   name: hubble-ui
   namespace: kube-system
@@ -13970,12 +13970,12 @@ spec:
       labels:
         app.kubernetes.io/name: hubble-ui
         app.kubernetes.io/part-of: cilium
-        helm.sh/chart: cilium-1.20.5
+        helm.sh/chart: cilium-1.20.6
         k8s-app: hubble-ui
     spec:
       automountServiceAccountToken: true
       containers:
-        - image: quay.io/cilium/hubble-ui:v0.13.6@sha256:049a80a03585c043d0c3121bdc518c72b0fd42bae07e4bcce0fdb8f1e88041d0
+        - image: quay.io/cilium/hubble-ui:v0.13.7@sha256:1773bca237e3fc3d922b50f6d0e40ef17f8eca3fe5cd1abc6620eef88a640346
           imagePullPolicy: IfNotPresent
           livenessProbe:
             httpGet:
@@ -14006,7 +14006,7 @@ spec:
               value: "8090"
             - name: FLOWS_API_ADDR
               value: hubble-relay:80
-          image: quay.io/cilium/hubble-ui-backend:v0.13.6@sha256:83b3fc763f3d49948c306bf49b08277383e195904b9ca5c0c0022b2112628787
+          image: quay.io/cilium/hubble-ui-backend:v0.13.7@sha256:e47a10fb74ee01ac6230895dafb2f180558fbfc4ff3cc0409e767ee995525b0f
           imagePullPolicy: IfNotPresent
           name: backend
           ports:
@@ -16972,7 +16972,7 @@ metadata:
   labels:
     app.kubernetes.io/name: hubble-generate-certs
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: hubble-generate-certs
   name: hubble-generate-certs
   namespace: kube-system
@@ -17022,7 +17022,7 @@ spec:
                       - key encipherment
                       - client auth
                       validity: 8760h
-              image: quay.io/cilium/certgen:v0.4.14@sha256:2f89929b7474b739d5225d69f44bd70d9e28067ff6dc7fdbe0f6407828fb8395
+              image: quay.io/cilium/certgen:v0.4.15@sha256:2f3b4dc1b2e16e57622a600922bb21d04f17448b68bae494c0c427f6b38fabf4
               imagePullPolicy: IfNotPresent
               name: certgen
               securityContext:
@@ -17498,7 +17498,7 @@ metadata:
   labels:
     app.kubernetes.io/name: cilium-agent
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: cilium
   name: cilium
   namespace: kube-system
@@ -17514,7 +17514,7 @@ spec:
       labels:
         app.kubernetes.io/name: cilium-agent
         app.kubernetes.io/part-of: cilium
-        helm.sh/chart: cilium-1.20.5
+        helm.sh/chart: cilium-1.20.6
         k8s-app: cilium
     spec:
       affinity:
@@ -17552,7 +17552,7 @@ spec:
               value: "1"
             - name: KUBE_CLIENT_BACKOFF_DURATION
               value: "120"
-          image: quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526
+          image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
           imagePullPolicy: IfNotPresent
           lifecycle:
             postStart:
@@ -17706,7 +17706,7 @@ spec:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: metadata.namespace
-          image: quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526
+          image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
           imagePullPolicy: IfNotPresent
           name: config
           securityContext:
@@ -17729,7 +17729,7 @@ spec:
           env:
             - name: BIN_PATH
               value: /opt/cni/bin
-          image: quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526
+          image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
           imagePullPolicy: IfNotPresent
           name: apply-sysctl-overwrites
           securityContext:
@@ -17755,7 +17755,7 @@ spec:
             - /bin/bash
             - -c
             - --
-          image: quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526
+          image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
           imagePullPolicy: IfNotPresent
           name: mount-bpf-fs
           securityContext:
@@ -17786,7 +17786,7 @@ spec:
                   key: write-cni-conf-when-ready
                   name: cilium-config
                   optional: true
-          image: quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526
+          image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
           imagePullPolicy: IfNotPresent
           name: clean-cilium-state
           securityContext:
@@ -17811,7 +17811,7 @@ spec:
               name: cilium-run
         - command:
             - /install-plugin.sh
-          image: quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526
+          image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
           imagePullPolicy: IfNotPresent
           name: install-cni-binaries
           resources:
@@ -17947,7 +17947,7 @@ metadata:
   labels:
     app.kubernetes.io/name: cilium-envoy
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: cilium-envoy
     name: cilium-envoy
   name: cilium-envoy
@@ -17962,7 +17962,7 @@ spec:
       labels:
         app.kubernetes.io/name: cilium-envoy
         app.kubernetes.io/part-of: cilium
-        helm.sh/chart: cilium-1.20.5
+        helm.sh/chart: cilium-1.20.6
         k8s-app: cilium-envoy
         name: cilium-envoy
     spec:
@@ -18007,7 +18007,7 @@ spec:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: metadata.namespace
-          image: quay.io/cilium/cilium-envoy:v1.39.6-1794557904-dee711ff0e84b106edd0abcdd71961af1b870359@sha256:bdef13043ebaa7b9dcd8e3a86be41080bb5369e017cd759a12daf89e2b8fafe7
+          image: quay.io/cilium/cilium-envoy:v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8@sha256:1e8c95f83ea8b4837790e8277d0cacf585e8dfca29bcb0807967bc1a2c6e8411
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 10
@@ -18580,9 +18580,9 @@ metadata:
   labels:
     app.kubernetes.io/name: hubble-generate-certs
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: hubble-generate-certs
-  name: hubble-generate-certs-4aec0f5f6b
+  name: hubble-generate-certs-bc4d9417c6
   namespace: kube-system
 spec:
   template:
@@ -18626,7 +18626,7 @@ spec:
                   - key encipherment
                   - client auth
                   validity: 8760h
-          image: quay.io/cilium/certgen:v0.4.14@sha256:2f89929b7474b739d5225d69f44bd70d9e28067ff6dc7fdbe0f6407828fb8395
+          image: quay.io/cilium/certgen:v0.4.15@sha256:2f3b4dc1b2e16e57622a600922bb21d04f17448b68bae494c0c427f6b38fabf4
           imagePullPolicy: IfNotPresent
           name: certgen
           securityContext:
@@ -20729,7 +20729,7 @@ metadata:
   labels:
     app.kubernetes.io/name: hubble-ui
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.5
+    helm.sh/chart: cilium-1.20.6
     k8s-app: hubble-ui
   name: hubble-ui
   namespace: kube-system
