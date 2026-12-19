@@ -4396,8 +4396,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: backingimagedatasources.longhorn.io
 spec:
@@ -4530,8 +4530,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: backingimagemanagers.longhorn.io
 spec:
@@ -4669,8 +4669,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: backingimages.longhorn.io
 spec:
@@ -4846,8 +4846,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: backupbackingimages.longhorn.io
 spec:
@@ -5009,8 +5009,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: backups.longhorn.io
 spec:
@@ -5672,8 +5672,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: backuptargets.longhorn.io
 spec:
@@ -5805,8 +5805,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: backupvolumes.longhorn.io
 spec:
@@ -48387,8 +48387,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: enginefrontends.longhorn.io
 spec:
@@ -48624,8 +48624,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: engineimages.longhorn.io
 spec:
@@ -48772,8 +48772,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: engines.longhorn.io
 spec:
@@ -48984,6 +48984,19 @@ spec:
                 currentState:
                   type: string
                 endpoint:
+                  type: string
+                engineRestoreError:
+                  description: |-
+                    EngineRestoreError is set when a backup restore fails with an error
+                    that cannot be attributed to a current replica, for example when the
+                    backup target is unreachable or the replica that failed has already
+                    been removed from the engine. It is cleared when the next restore
+                    attempt starts, and set again if that attempt fails. Longhorn retries
+                    the restore within a time budget and then gives up. Only the V2 Data
+                    Engine reports it.
+
+                    Errors attributed to a current replica appear in that replica's
+                    RestoreStatus entry instead and fail only that replica.
                   type: string
                 instanceManagerName:
                   type: string
@@ -65083,8 +65096,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: instancemanagers.longhorn.io
 spec:
@@ -65653,8 +65666,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: instancemanagerupgradecontrols.longhorn.io
 spec:
@@ -65777,8 +65790,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: instancemanagerupgrades.longhorn.io
 spec:
@@ -84595,8 +84608,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: nodes.longhorn.io
 spec:
@@ -85352,8 +85365,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: orphans.longhorn.io
 spec:
@@ -95617,8 +95630,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: recurringjobs.longhorn.io
 spec:
@@ -95766,6 +95779,33 @@ spec:
             status:
               description: RecurringJobStatus defines the observed state of the Longhorn recurring job
               properties:
+                conditions:
+                  description: Records the outcome of the latest run of the recurring job.
+                  items:
+                    properties:
+                      lastProbeTime:
+                        description: Last time we probed the condition.
+                        type: string
+                      lastTransitionTime:
+                        description: Last time the condition transitioned from one status to another.
+                        type: string
+                      message:
+                        description: Human-readable message indicating details about last transition.
+                        type: string
+                      reason:
+                        description: Unique, one-word, CamelCase reason for the condition's last transition.
+                        type: string
+                      status:
+                        description: |-
+                          Status is the status of the condition.
+                          Can be True, False, Unknown.
+                        type: string
+                      type:
+                        description: Type is the type of the condition.
+                        type: string
+                    type: object
+                  nullable: true
+                  type: array
                 executionCount:
                   description: The number of jobs that have been triggered.
                   type: integer
@@ -96134,8 +96174,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: replicas.longhorn.io
 spec:
@@ -97784,8 +97824,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: settings.longhorn.io
 spec:
@@ -98249,8 +98289,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: shardgroups.longhorn.io
 spec:
@@ -98505,8 +98545,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: shards.longhorn.io
 spec:
@@ -98660,8 +98700,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: sharemanagers.longhorn.io
 spec:
@@ -99718,8 +99758,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: snapshotgroups.longhorn.io
 spec:
@@ -99991,8 +100031,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: snapshots.longhorn.io
 spec:
@@ -100280,8 +100320,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: supportbundles.longhorn.io
 spec:
@@ -100411,8 +100451,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: systembackups.longhorn.io
 spec:
@@ -100546,8 +100586,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: systemrestores.longhorn.io
 spec:
@@ -106483,8 +106523,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: volumeattachments.longhorn.io
 spec:
@@ -106623,8 +106663,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
     longhorn-manager: ""
   name: volumes.longhorn.io
 spec:
@@ -106935,7 +106975,7 @@ spec:
                 topologyRequirement:
                   description: |-
                     TopologyRequirement lists the failure domains the volume's replicas must
-                    be scheduled in, derived from the CSI accessible topology at creation —
+                    be scheduled in, derived from the CSI accessible topology at creation -
                     the same failure domains as the PV nodeAffinity terms (a node must match
                     at least one term). Empty means unconstrained.
                   items:

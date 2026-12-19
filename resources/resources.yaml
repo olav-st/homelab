@@ -537,8 +537,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-csi-service-account
   namespace: longhorn-system
 ---
@@ -549,8 +549,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-service-account
   namespace: longhorn-system
 ---
@@ -561,8 +561,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-support-bundle
   namespace: longhorn-system
 ---
@@ -573,8 +573,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-ui-service-account
   namespace: longhorn-system
 ---
@@ -1379,8 +1379,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn
   namespace: longhorn-system
 rules:
@@ -1448,8 +1448,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-csi-role
   namespace: longhorn-system
 rules:
@@ -5499,8 +5499,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-csi-role
 rules:
   - apiGroups:
@@ -5605,8 +5605,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-csi-secret-role
 rules:
   - apiGroups:
@@ -5623,8 +5623,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-role
 rules:
   - apiGroups:
@@ -7578,8 +7578,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-bind
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -7597,8 +7597,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-csi-bind
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -7616,8 +7616,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-csi-secret-bind
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -7635,8 +7635,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-support-bundle
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -8962,8 +8962,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-default-resource
   namespace: longhorn-system
 ---
@@ -8983,8 +8983,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-default-setting
   namespace: longhorn-system
 ---
@@ -9017,8 +9017,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-storageclass
   namespace: longhorn-system
 ---
@@ -10718,8 +10718,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-admission-webhook
   namespace: longhorn-system
 spec:
@@ -10739,8 +10739,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-backend
   namespace: longhorn-system
 spec:
@@ -10760,8 +10760,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-frontend
   namespace: longhorn-system
 spec:
@@ -10782,8 +10782,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-recovery-backend
   namespace: longhorn-system
 spec:
@@ -11256,8 +11256,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-critical
 preemptionPolicy: PreemptLowerPriority
 value: 1000000000
@@ -14422,8 +14422,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-driver-deployer
   namespace: longhorn-system
 spec:
@@ -14438,8 +14438,8 @@ spec:
         app.kubernetes.io/instance: longhorn
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: longhorn
-        app.kubernetes.io/version: v1.13.0
-        helm.sh/chart: longhorn-1.13.0
+        app.kubernetes.io/version: v1.13.1
+        helm.sh/chart: longhorn-1.13.1
     spec:
       containers:
         - command:
@@ -14447,7 +14447,7 @@ spec:
             - -d
             - deploy-driver
             - --manager-image
-            - docker.io/longhornio/longhorn-manager:v1.13.0
+            - docker.io/longhornio/longhorn-manager:v1.13.1
             - --manager-url
             - http://longhorn-backend:9500/v1
           env:
@@ -14464,17 +14464,17 @@ spec:
                 fieldRef:
                   fieldPath: spec.serviceAccountName
             - name: CSI_ATTACHER_IMAGE
-              value: docker.io/longhornio/csi-attacher:v4.13.0
+              value: docker.io/longhornio/csi-attacher:v4.13.1-20261210
             - name: CSI_PROVISIONER_IMAGE
-              value: docker.io/longhornio/csi-provisioner:v6.3.0
+              value: docker.io/longhornio/csi-provisioner:v6.4.1-20261210
             - name: CSI_NODE_DRIVER_REGISTRAR_IMAGE
-              value: docker.io/longhornio/csi-node-driver-registrar:v2.18.0
+              value: docker.io/longhornio/csi-node-driver-registrar:v2.18.1-20261210
             - name: CSI_RESIZER_IMAGE
-              value: docker.io/longhornio/csi-resizer:v2.2.1
+              value: docker.io/longhornio/csi-resizer:v2.3.1-20261210
             - name: CSI_SNAPSHOTTER_IMAGE
-              value: docker.io/longhornio/csi-snapshotter:v8.6.0
+              value: docker.io/longhornio/csi-snapshotter:v8.7.1-20261210
             - name: CSI_LIVENESS_PROBE_IMAGE
-              value: docker.io/longhornio/livenessprobe:v2.20.0
+              value: docker.io/longhornio/livenessprobe:v2.20.1-20261210
             - name: CSI_ATTACHER_REPLICA_COUNT
               value: "1"
             - name: CSI_PROVISIONER_REPLICA_COUNT
@@ -14483,7 +14483,7 @@ spec:
               value: "1"
             - name: CSI_SNAPSHOTTER_REPLICA_COUNT
               value: "1"
-          image: docker.io/longhornio/longhorn-manager:v1.13.0
+          image: docker.io/longhornio/longhorn-manager:v1.13.1
           imagePullPolicy: IfNotPresent
           name: longhorn-driver-deployer
       initContainers:
@@ -14491,7 +14491,7 @@ spec:
             - sh
             - -c
             - while [ $(curl -m 1 -s -o /dev/null -w "%{http_code}" http://longhorn-backend:9500/v1) != "200" ]; do echo waiting; sleep 2; done
-          image: docker.io/longhornio/longhorn-manager:v1.13.0
+          image: docker.io/longhornio/longhorn-manager:v1.13.1
           name: wait-longhorn-manager
       priorityClassName: longhorn-critical
       securityContext:
@@ -14506,8 +14506,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-global-manager
   namespace: longhorn-system
 spec:
@@ -14522,8 +14522,8 @@ spec:
         app.kubernetes.io/instance: longhorn
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: longhorn
-        app.kubernetes.io/version: v1.13.0
-        helm.sh/chart: longhorn-1.13.0
+        app.kubernetes.io/version: v1.13.1
+        helm.sh/chart: longhorn-1.13.1
     spec:
       affinity:
         podAntiAffinity:
@@ -14553,7 +14553,7 @@ spec:
                   fieldPath: metadata.namespace
             - name: LONGHORN_DISTRO
               value: longhorn
-          image: docker.io/longhornio/longhorn-manager:v1.13.0
+          image: docker.io/longhornio/longhorn-manager:v1.13.1
           imagePullPolicy: IfNotPresent
           livenessProbe:
             httpGet:
@@ -14578,8 +14578,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-ui
   namespace: longhorn-system
 spec:
@@ -14594,8 +14594,8 @@ spec:
         app.kubernetes.io/instance: longhorn
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: longhorn
-        app.kubernetes.io/version: v1.13.0
-        helm.sh/chart: longhorn-1.13.0
+        app.kubernetes.io/version: v1.13.1
+        helm.sh/chart: longhorn-1.13.1
     spec:
       affinity:
         podAntiAffinity:
@@ -14615,7 +14615,7 @@ spec:
               value: http://longhorn-backend:9500
             - name: LONGHORN_UI_PORT
               value: "8000"
-          image: docker.io/longhornio/longhorn-ui:v1.13.0
+          image: docker.io/longhornio/longhorn-ui:v1.13.1
           imagePullPolicy: IfNotPresent
           name: longhorn-ui
           ports:
@@ -18250,8 +18250,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-manager
   namespace: longhorn-system
 spec:
@@ -18265,8 +18265,8 @@ spec:
         app.kubernetes.io/instance: longhorn
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: longhorn
-        app.kubernetes.io/version: v1.13.0
-        helm.sh/chart: longhorn-1.13.0
+        app.kubernetes.io/version: v1.13.1
+        helm.sh/chart: longhorn-1.13.1
     spec:
       containers:
         - command:
@@ -18274,17 +18274,17 @@ spec:
             - -d
             - daemon
             - --engine-image
-            - docker.io/longhornio/longhorn-engine:v1.13.0
+            - docker.io/longhornio/longhorn-engine:v1.13.1
             - --instance-manager-image
-            - docker.io/longhornio/longhorn-instance-manager:v1.13.0
+            - docker.io/longhornio/longhorn-instance-manager:v1.13.1
             - --share-manager-image
-            - docker.io/longhornio/longhorn-share-manager:v1.13.0
+            - docker.io/longhornio/longhorn-share-manager:v1.13.1
             - --backing-image-manager-image
-            - docker.io/longhornio/backing-image-manager:v1.13.0
+            - docker.io/longhornio/backing-image-manager:v1.13.1
             - --support-bundle-manager-image
-            - docker.io/longhornio/support-bundle-kit:v0.0.98
+            - docker.io/longhornio/support-bundle-kit:v1.1.5
             - --manager-image
-            - docker.io/longhornio/longhorn-manager:v1.13.0
+            - docker.io/longhornio/longhorn-manager:v1.13.1
             - --service-account
             - longhorn-service-account
             - --upgrade-version-check
@@ -18307,7 +18307,7 @@ spec:
                   fieldPath: spec.nodeName
             - name: LONGHORN_DISTRO
               value: longhorn
-          image: docker.io/longhornio/longhorn-manager:v1.13.0
+          image: docker.io/longhornio/longhorn-manager:v1.13.1
           imagePullPolicy: IfNotPresent
           name: longhorn-manager
           ports:
@@ -18345,7 +18345,7 @@ spec:
             - sh
             - -c
             - echo share-manager image pulled && sleep infinity
-          image: docker.io/longhornio/longhorn-share-manager:v1.13.0
+          image: docker.io/longhornio/longhorn-share-manager:v1.13.1
           imagePullPolicy: IfNotPresent
           name: pre-pull-share-manager-image
       priorityClassName: longhorn-critical
@@ -20046,8 +20046,8 @@ metadata:
     app.kubernetes.io/instance: longhorn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: longhorn
-    app.kubernetes.io/version: v1.13.0
-    helm.sh/chart: longhorn-1.13.0
+    app.kubernetes.io/version: v1.13.1
+    helm.sh/chart: longhorn-1.13.1
   name: longhorn-httproute
   namespace: longhorn-system
 spec:
@@ -20862,9 +20862,6 @@ spec:
         - podSelector:
             matchLabels:
               longhorn.io/component: backing-image-data-source
-    - ports:
-        - port: 3260
-          protocol: TCP
   podSelector:
     matchLabels:
       longhorn.io/component: instance-manager
