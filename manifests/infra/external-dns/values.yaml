@@ -1,22 +1,31 @@
-extraArgs:
-  - --publish-internal-services
-
-provider:
-  name: cloudflare
-env:
-  - name: CF_API_TOKEN
-    valueFrom:
-      secretKeyRef:
-        name: cloudflare-api-key
-        key: apiKey
-  - name: CF_API_EMAIL
-    valueFrom:
-      secretKeyRef:
-        name: cloudflare-api-key
-        key: email
-
 sources:
   - crd
   - service
 
 policy: sync
+
+extraArgs:
+  - --publish-internal-services
+  - --min-ttl=60s # -- Infomaniak does not support TTL values below 60s.
+
+provider:
+  name: webhook
+  webhook:
+    image:
+      repository: ghcr.io/m0nsterrr/external-dns-webhook-infomaniak
+      tag: v0.1.7
+      pullPolicy: IfNotPresent
+    env:
+      - name: LOG_LEVEL
+        value: info
+      - name: INFOMANIAK_API_TOKEN
+        valueFrom:
+          secretKeyRef:
+            name: infomaniak-credentials
+            key: api-token
+      - name: SERVER_PORT
+        value: "8888"
+      - name: METRICS_PORT
+        value: "8080"
+      - name: DRY_RUN
+        value: "false"
