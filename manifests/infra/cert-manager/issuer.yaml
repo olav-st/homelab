@@ -10,8 +10,10 @@ spec:
       name: letsencrypt-issuer-account-key
     solvers:
     - dns01:
-        cloudflare:
-          email: olav.s.th@gmail.com
-          apiTokenSecretRef:
-            name: cloudflare-api-credentials
-            key: cloudflare-dns-api-token
+        webhook:
+          groupName: acme.infomaniak.com
+          solverName: infomaniak
+          config:
+            apiTokenSecretRef:
+              name: infomaniak-api-credentials
+              key: api-token
