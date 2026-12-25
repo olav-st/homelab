@@ -15,6 +15,11 @@ helmCharts:
   version: v1.22.0
   includeCRDs: true
   valuesFile: values.yaml
+- name: infomaniak-webhook
+  releaseName: infomaniak-webhook
+  namespace: cert-manager
+  repo: oci://ghcr.io/infomaniak/cert-manager-webhook-infomaniak
+  version: 0.5.0
 
 patches:
   - path: patches/add-job-ttl.yaml
