@@ -6918,26 +6918,6 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   labels:
-    app: infomaniak-webhook
-    chart: infomaniak-webhook-0.5.0
-    heritage: Helm
-    release: infomaniak-webhook
-  name: infomaniak-webhook:webhook-authentication-reader
-  namespace: cert-manager
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: Role
-  name: extension-apiserver-authentication-reader
-subjects:
-  - apiGroup: ""
-    kind: ServiceAccount
-    name: infomaniak-webhook
-    namespace: cert-manager
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  labels:
     app.kubernetes.io/instance: kubelet-serving-cert-approver
     app.kubernetes.io/name: kubelet-serving-cert-approver
   name: events:kubelet-serving-cert-approver
@@ -7049,6 +7029,26 @@ subjects:
   - kind: ServiceAccount
     name: hubble-generate-certs
     namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook:webhook-authentication-reader
+  namespace: kube-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: extension-apiserver-authentication-reader
+subjects:
+  - apiGroup: ""
+    kind: ServiceAccount
+    name: infomaniak-webhook
+    namespace: cert-manager
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -19667,7 +19667,6 @@ apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
 metadata:
   name: letsencrypt
-  namespace: cert-manager
 spec:
   acme:
     email: olav.s.th@gmail.com
