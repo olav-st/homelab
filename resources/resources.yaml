@@ -290,6 +290,17 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook
+  namespace: cert-manager
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
@@ -1082,6 +1093,28 @@ rules:
       - leases
     verbs:
       - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook:secret-reader
+  namespace: cert-manager
+rules:
+  - apiGroups:
+      - ""
+    resourceNames:
+      - infomaniak-api-credentials
+    resources:
+      - secrets
+    verbs:
+      - get
+      - watch
+      - list
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -4174,6 +4207,23 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook:domain-solver
+rules:
+  - apiGroups:
+      - acme.infomaniak.com
+    resources:
+      - '*'
+    verbs:
+      - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
   name: inteldeviceplugins-auth-role
 rules:
   - apiGroups:
@@ -6848,6 +6898,46 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook:secret-reader
+  namespace: cert-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: infomaniak-webhook:secret-reader
+subjects:
+  - apiGroup: ""
+    kind: ServiceAccount
+    name: infomaniak-webhook
+    namespace: cert-manager
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook:webhook-authentication-reader
+  namespace: cert-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: extension-apiserver-authentication-reader
+subjects:
+  - apiGroup: ""
+    kind: ServiceAccount
+    name: infomaniak-webhook
+    namespace: cert-manager
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
     app.kubernetes.io/instance: kubelet-serving-cert-approver
     app.kubernetes.io/name: kubelet-serving-cert-approver
   name: events:kubelet-serving-cert-approver
@@ -7518,6 +7608,44 @@ subjects:
   - kind: ServiceAccount
     name: hubble-ui
     namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook:auth-delegator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:auth-delegator
+subjects:
+  - apiGroup: ""
+    kind: ServiceAccount
+    name: infomaniak-webhook
+    namespace: cert-manager
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook:domain-solver
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: infomaniak-webhook:domain-solver
+subjects:
+  - apiGroup: ""
+    kind: ServiceAccount
+    name: cert-manager
+    namespace: cert-manager
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -10079,6 +10207,27 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook
+  namespace: cert-manager
+spec:
+  ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: https
+  selector:
+    app: infomaniak-webhook
+    release: infomaniak-webhook
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
@@ -11993,6 +12142,76 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: cert-manager-webhook
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook
+  namespace: cert-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: infomaniak-webhook
+      release: infomaniak-webhook
+  template:
+    metadata:
+      labels:
+        app: infomaniak-webhook
+        release: infomaniak-webhook
+    spec:
+      containers:
+        - args:
+            - --v=2
+            - --tls-cert-file=/tls/tls.crt
+            - --tls-private-key-file=/tls/tls.key
+            - --secure-port=8443
+          env:
+            - name: GROUP_NAME
+              value: acme.infomaniak.com
+          image: ghcr.io/infomaniak/cert-manager-webhook-infomaniak:0.5.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: https
+              scheme: HTTPS
+          name: infomaniak-webhook
+          ports:
+            - containerPort: 8443
+              name: https
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: https
+              scheme: HTTPS
+          resources: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - mountPath: /tls
+              name: certs
+              readOnly: true
+      serviceAccountName: infomaniak-webhook
+      volumes:
+        - name: certs
+          secret:
+            secretName: infomaniak-webhook-webhook-tls
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -17524,6 +17743,26 @@ spec:
 apiVersion: apiregistration.k8s.io/v1
 kind: APIService
 metadata:
+  annotations:
+    cert-manager.io/inject-ca-from: cert-manager/infomaniak-webhook-webhook-tls
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: v1alpha1.acme.infomaniak.com
+spec:
+  group: acme.infomaniak.com
+  groupPriorityMinimum: 1000
+  service:
+    name: infomaniak-webhook
+    namespace: cert-manager
+  version: v1alpha1
+  versionPriority: 15
+---
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
   labels:
     k8s-app: metrics-server
   name: v1beta1.metrics.k8s.io
@@ -18800,14 +19039,14 @@ spec:
 apiVersion: bitnami.com/v1alpha1
 kind: SealedSecret
 metadata:
-  name: cloudflare-api-credentials
+  name: infomaniak-api-credentials
   namespace: cert-manager
 spec:
   encryptedData:
-    cloudflare-dns-api-token: AgAJ9ChXMAezXNfPI8Qhwn0OzJcKtw95ReqgVgLGFV8x3T4BeZtUTgEJGPBlUliwFJNGMCsQcnasTXe5lyPOiCRxFZk1t1ZrUY++K6ErzT1F74wN3nqQY/Sa1slTFidyAIvbWagOMIKgjPpnvXfqo+nl5IffReTSrahI3oDC6Z3AAAVyIvXhUquYeAuGwXds+CJOUWhZCogPxYQnJf5BZCBMLzg6HGtvOgAaOpNVEP7SG0N8yhIJRGv6k1Dc2mGqGMmOQf3Ok201iPq6NkZE+uC3aO9iQGilK54WKkY/pSaUna7YPZ3FjqHKLx7BgC1w2aWFOTVXHfGRUGwnP7mTOzkSpSVSSJahqGc2O2/Bw0R6QdIZm6NSLqKRGZ6tt9rKc5zxjYSk4AMvDE1v2KZ+2VuhPk+2090sHjYGi2cq7H2u0C4OJkIZU2qhxp8L75mw/dUhX2ZEp8CtnN/PQZATY4EOJB3S9jk3NbOV7tN/uHjhYNpFVTQOx0ZLkPpYtLA8GZibC+K+wqpdiPrrUKGsARoX2t7yEHhBjz/fWkyiV206rkCz9m55eTBAtJH2p7YKt2pdVKWHedJ8Lc5yXIpTpKFn9fbgEbrvgOTzia9V7iidizD1QDcLzLYM9Jf9uwj9+vldkGB6hn5Nx8sgdtR1p8JmbR1A24yIfJmSfAeDSsLIcutjNRkDKvK8TwwxbgZnzSNLWtAioxnDO24rPP58qLgVz8lNz6EVXVd5i5dU5I7BGFuyJlB9/9xb
+    api-token: AgA0KEGEFUwQlnQfD1dNmfSWnQLLRBQL0KXKslkSN0m9v7fWY1hRZqKq4ADzRKYg4tE15fTZq6M+lUrxI9tRHppV3qvMLNgmwHuktpHlKko4ByTY6rMko9Bn9vrDaw/Rjs32bL6iHz015/pk3yJL/UF4w5k2QjOoSqU+q6yHfPpBycAj+Y4mG4foT77RIySyUAU6Irm0WXlVy9LbwbsAmaBOJKjn6eYA4PK+iB8YspfCWf3KBRERbhLbY+HkZuU6td+x0XQGlgeKetL2i0QYEAM2P/VGtNqJOQjGP+ZBuWwVYCVI4ociueFK6wfH7urEJFLuPg5wFHV4aOW5BECc6byf8I29/J/AhwycJXPBjYUvCWeZD1AZfpI2rZtLLbxuzyaLH3jyWpwO6tgNL+lyYlbnIIm29Q+x+bM6untq/cdmGvmn3qflzQDJYEkWgj/XM1rY2/iP8V+/nWwElgB/czyvPabU/Cws86joAEgjkh3PvjApQdVen7n2wRmPQ9hslSO6ojyxRR/92bCCsUdfTrBl/V+/6AHAT7gLqtdDOBK2AiTRClnrwDc1LP1Jt6GUbdfcEu7kKTE1JBTKJf8q7gzqfkWeLb0UxGVGfxxfmX9qTfFTZEkOh8LqbezBq/gRqfkNAd3/P/qFAEeaE9zGtJW7BW6o14pDDqGqOeu1nghh990Dh4G0/EbvwIETxjPQmgE/u5gmMc3mo6vy9VCFYjocMJUWZ552+wmh4O8ZNlYP82GRevDyDMSHd66/6ZuejgLLqfXydNnixGEXdM5BXU1vaj6YL+PlEfoU2TvUSj11Ow==
   template:
     metadata:
-      name: cloudflare-api-credentials
+      name: infomaniak-api-credentials
       namespace: cert-manager
     type: Opaque
 ---
@@ -19269,6 +19508,44 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook-ca
+  namespace: cert-manager
+spec:
+  commonName: ca.infomaniak-webhook.cert-manager
+  duration: 43800h0m0s
+  isCA: true
+  issuerRef:
+    name: infomaniak-webhook-selfsign
+  secretName: infomaniak-webhook-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook-webhook-tls
+  namespace: cert-manager
+spec:
+  dnsNames:
+    - infomaniak-webhook
+    - infomaniak-webhook.cert-manager
+    - infomaniak-webhook.cert-manager.svc
+  duration: 8760h0m0s
+  issuerRef:
+    name: infomaniak-webhook-ca
+  secretName: infomaniak-webhook-webhook-tls
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
     app.kubernetes.io/instance: coturn
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: coturn
@@ -19399,11 +19676,40 @@ spec:
     server: https://acme-v02.api.letsencrypt.org/directory
     solvers:
       - dns01:
-          cloudflare:
-            apiTokenSecretRef:
-              key: cloudflare-dns-api-token
-              name: cloudflare-api-credentials
-            email: olav.s.th@gmail.com
+          webhook:
+            config:
+              apiTokenSecretRef:
+                key: api-token
+                name: infomaniak-api-credentials
+            groupName: acme.infomaniak.com
+            solverName: infomaniak
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook-ca
+  namespace: cert-manager
+spec:
+  ca:
+    secretName: infomaniak-webhook-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  labels:
+    app: infomaniak-webhook
+    chart: infomaniak-webhook-0.5.0
+    heritage: Helm
+    release: infomaniak-webhook
+  name: infomaniak-webhook-selfsign
+  namespace: cert-manager
+spec:
+  selfSigned: {}
 ---
 apiVersion: cert-manager.io/v1
 kind: Issuer
