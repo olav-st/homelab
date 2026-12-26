@@ -12921,7 +12921,7 @@ spec:
               value: "568"
             - name: GID
               value: "568"
-          image: docker.io/revenz/fileflows:26.10
+          image: docker.io/revenz/fileflows:26.12
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 5
