@@ -16120,7 +16120,7 @@ spec:
                 secretKeyRef:
                   key: clientSecret
                   name: pingvinshare-oidc-credentials
-          image: alpine:3.24
+          image: alpine:3.25
           name: config-processor
           volumeMounts:
             - mountPath: /config
