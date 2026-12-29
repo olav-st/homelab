@@ -22615,21 +22615,6 @@ spec:
   forProvider:
     realm: homelab
 ---
-apiVersion: snapshot.storage.k8s.io/v1
-deletionPolicy: Retain
-driver: csi.truenas.io
-kind: VolumeSnapshotClass
-metadata:
-  labels:
-    app.kubernetes.io/instance: truenas-csi
-    app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/name: truenas-csi
-    app.kubernetes.io/part-of: truenas-csi
-    app.kubernetes.io/version: 1.4.0
-    helm.sh/chart: truenas-csi-1.4.0
-  name: truenas-snapshotclass
-  namespace: truenas-csi
----
 apiVersion: storage.k8s.io/v1
 kind: CSIDriver
 metadata:
