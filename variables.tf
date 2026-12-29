@@ -43,15 +43,7 @@ variable "sealed_secrets_key" {
   sensitive = true
 }
 
-variable "letsencrypt_contact_email" {
-  type = string
-}
-
-variable "cloudflare_dns_email" {
-  type = string
-}
-
-variable "cloudflare_dns_token" {
+variable "truenas_api_key" {
   type      = string
   sensitive = true
 }

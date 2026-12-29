@@ -16,6 +16,10 @@ terraform {
       source = "siderolabs/talos"
       version = "0.12.0"
     }
+    truenas = {
+      source  = "truenas/truenas"
+      version = "1.12.0"
+    }
   }
 }
 
@@ -42,4 +46,10 @@ provider "kubernetes" {
     "app.kubernetes.io/.*",
     "kustomize.toolkit.fluxcd.io/.*",
   ]
+}
+
+provider "truenas" {
+  endpoint = "wss://truenas-homelab.local/api/current"
+  api_key  = var.truenas_api_key
+  insecure = true
 }
