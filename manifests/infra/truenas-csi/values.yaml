@@ -12,7 +12,3 @@ storageClasses:
       protocol: iscsi
       fsType: ext4
       compression: lz4
-
-volumeSnapshotClass:
-  enabled: true
-  deletionPolicy: Retain
