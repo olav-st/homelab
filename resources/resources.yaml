@@ -221,7 +221,7 @@ metadata:
     app.kubernetes.io/part-of: truenas-csi
     app.kubernetes.io/version: 1.4.0
     helm.sh/chart: truenas-csi-1.4.0
-  name: truenas-iscsi
+  name: truenas-cold
 parameters:
   compression: lz4
   fsType: ext4
