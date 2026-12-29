@@ -20930,7 +20930,7 @@ spec:
               secureBoot: false
         resources:
           requests:
-            memory: 4G
+            memory: 2G
       evictionStrategy: None
       livenessProbe:
         httpGet:
