@@ -204,6 +204,33 @@ metadata:
   name: traefik
 ---
 apiVersion: v1
+kind: Namespace
+metadata:
+  name: truenas-csi
+---
+allowVolumeExpansion: true
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "false"
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-iscsi
+parameters:
+  compression: lz4
+  fsType: ext4
+  protocol: iscsi
+provisioner: csi.truenas.io
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+---
+apiVersion: v1
 kind: ServiceAccount
 metadata:
   labels:
@@ -793,6 +820,32 @@ metadata:
     helm.sh/chart: traefik-41.7.1
   name: traefik
   namespace: traefik
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-csi-controller-sa
+  namespace: truenas-csi
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-csi-node-sa
+  namespace: truenas-csi
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -6784,6 +6837,198 @@ rules:
       - update
 ---
 apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-csi-controller-role
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - persistentvolumes
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+  - apiGroups:
+      - ""
+    resources:
+      - persistentvolumeclaims
+    verbs:
+      - get
+      - list
+      - watch
+      - update
+      - patch
+  - apiGroups:
+      - ""
+    resources:
+      - persistentvolumeclaims/status
+    verbs:
+      - update
+      - patch
+  - apiGroups:
+      - storage.k8s.io
+    resources:
+      - storageclasses
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - storage.k8s.io
+    resources:
+      - csinodes
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - ""
+    resources:
+      - events
+    verbs:
+      - list
+      - watch
+      - create
+      - update
+      - patch
+  - apiGroups:
+      - snapshot.storage.k8s.io
+    resources:
+      - volumesnapshots
+    verbs:
+      - get
+      - list
+      - watch
+      - update
+      - patch
+  - apiGroups:
+      - snapshot.storage.k8s.io
+    resources:
+      - volumesnapshots/status
+    verbs:
+      - update
+      - patch
+  - apiGroups:
+      - snapshot.storage.k8s.io
+    resources:
+      - volumesnapshotcontents
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+  - apiGroups:
+      - snapshot.storage.k8s.io
+    resources:
+      - volumesnapshotcontents/status
+    verbs:
+      - update
+      - patch
+  - apiGroups:
+      - snapshot.storage.k8s.io
+    resources:
+      - volumesnapshotclasses
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - ""
+    resources:
+      - nodes
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - storage.k8s.io
+    resources:
+      - volumeattachments
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+  - apiGroups:
+      - storage.k8s.io
+    resources:
+      - volumeattachments/status
+    verbs:
+      - patch
+  - apiGroups:
+      - coordination.k8s.io
+    resources:
+      - leases
+    verbs:
+      - get
+      - watch
+      - list
+      - delete
+      - update
+      - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-csi-node-role
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - nodes
+    verbs:
+      - get
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - storage.k8s.io
+    resources:
+      - volumeattachments
+    verbs:
+      - get
+      - list
+      - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   labels:
@@ -8027,6 +8272,46 @@ subjects:
   - kind: ServiceAccount
     name: traefik
     namespace: traefik
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-csi-controller-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: truenas-csi-controller-role
+subjects:
+  - kind: ServiceAccount
+    name: truenas-csi-controller-sa
+    namespace: truenas-csi
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-csi-node-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: truenas-csi-node-role
+subjects:
+  - kind: ServiceAccount
+    name: truenas-csi-node-sa
+    namespace: truenas-csi
 ---
 apiVersion: v1
 data:
@@ -9788,6 +10073,27 @@ metadata:
     app: sablier-sablier
   name: sablier-sablier
   namespace: sablier
+---
+apiVersion: v1
+data:
+  defaultPool: cold
+  iscsiIQNBase: ""
+  iscsiPortal: ""
+  nfsServer: ""
+  nvmeofPortal: ""
+  truenasInsecure: "true"
+  truenasURL: wss://truenas-homelab.local
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-csi-config
+  namespace: truenas-csi
 ---
 apiVersion: v1
 kind: Secret
@@ -16517,6 +16823,208 @@ spec:
           name: plugins
 ---
 apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-csi-controller
+  namespace: truenas-csi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: truenas-csi-controller
+  template:
+    metadata:
+      annotations:
+        checksum/config: 6e1809d5cf25c4e013502c8e77c2583936499809c896e2ee230f3abc43257bef
+      labels:
+        app: truenas-csi-controller
+        app.kubernetes.io/instance: truenas-csi
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: truenas-csi
+        app.kubernetes.io/part-of: truenas-csi
+        app.kubernetes.io/version: 1.4.0
+        helm.sh/chart: truenas-csi-1.4.0
+    spec:
+      containers:
+        - args:
+            - --endpoint=$(CSI_ENDPOINT)
+            - --node-id=$(NODE_ID)
+            - --mode=controller
+            - --v=4
+          env:
+            - name: CSI_ENDPOINT
+              value: unix:///csi/csi.sock
+            - name: TRUENAS_URL
+              valueFrom:
+                configMapKeyRef:
+                  key: truenasURL
+                  name: truenas-csi-config
+            - name: TRUENAS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: api-key
+                  name: truenas-api-credentials
+            - name: TRUENAS_DEFAULT_POOL
+              valueFrom:
+                configMapKeyRef:
+                  key: defaultPool
+                  name: truenas-csi-config
+            - name: TRUENAS_NFS_SERVER
+              valueFrom:
+                configMapKeyRef:
+                  key: nfsServer
+                  name: truenas-csi-config
+            - name: TRUENAS_ISCSI_PORTAL
+              valueFrom:
+                configMapKeyRef:
+                  key: iscsiPortal
+                  name: truenas-csi-config
+            - name: TRUENAS_NVMEOF_PORTAL
+              valueFrom:
+                configMapKeyRef:
+                  key: nvmeofPortal
+                  name: truenas-csi-config
+                  optional: true
+            - name: TRUENAS_ISCSI_IQN_BASE
+              valueFrom:
+                configMapKeyRef:
+                  key: iscsiIQNBase
+                  name: truenas-csi-config
+                  optional: true
+            - name: TRUENAS_INSECURE_SKIP_VERIFY
+              valueFrom:
+                configMapKeyRef:
+                  key: truenasInsecure
+                  name: truenas-csi-config
+                  optional: true
+            - name: TRUENAS_METRICS_ADDR
+              valueFrom:
+                configMapKeyRef:
+                  key: metricsAddr
+                  name: truenas-csi-config
+                  optional: true
+            - name: HTTP_PROXY
+              valueFrom:
+                configMapKeyRef:
+                  key: httpProxy
+                  name: truenas-csi-config
+                  optional: true
+            - name: HTTPS_PROXY
+              valueFrom:
+                configMapKeyRef:
+                  key: httpsProxy
+                  name: truenas-csi-config
+                  optional: true
+            - name: NO_PROXY
+              valueFrom:
+                configMapKeyRef:
+                  key: noProxy
+                  name: truenas-csi-config
+                  optional: true
+            - name: NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          image: ghcr.io/truenas/truenas-csi:v1.4.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /healthz
+              port: 9808
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          name: csi-controller
+          resources:
+            limits:
+              cpu: 200m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - mountPath: /csi
+              name: socket-dir
+        - args:
+            - --csi-address=$(ADDRESS)
+            - --v=5
+            - --extra-create-metadata
+            - --leader-election=true
+            - --default-fstype=ext4
+            - --timeout=60s
+            - --http-endpoint=:8081
+          env:
+            - name: ADDRESS
+              value: /csi/csi.sock
+          image: registry.k8s.io/sig-storage/csi-provisioner:v6.1.1
+          name: csi-provisioner
+          volumeMounts:
+            - mountPath: /csi
+              name: socket-dir
+        - args:
+            - --csi-address=$(ADDRESS)
+            - --v=5
+            - --leader-election=true
+            - --timeout=60s
+            - --http-endpoint=:8082
+          env:
+            - name: ADDRESS
+              value: /csi/csi.sock
+          image: registry.k8s.io/sig-storage/csi-attacher:v4.11.0
+          name: csi-attacher
+          volumeMounts:
+            - mountPath: /csi
+              name: socket-dir
+        - args:
+            - --csi-address=$(ADDRESS)
+            - --v=5
+            - --leader-election=true
+            - --timeout=60s
+            - --http-endpoint=:8083
+          env:
+            - name: ADDRESS
+              value: /csi/csi.sock
+          image: registry.k8s.io/sig-storage/csi-snapshotter:v8.5.0
+          name: csi-snapshotter
+          volumeMounts:
+            - mountPath: /csi
+              name: socket-dir
+        - args:
+            - --csi-address=$(ADDRESS)
+            - --v=5
+            - --leader-election=true
+            - --timeout=60s
+            - --http-endpoint=:8084
+          env:
+            - name: ADDRESS
+              value: /csi/csi.sock
+          image: registry.k8s.io/sig-storage/csi-resizer:v2.1.0
+          name: csi-resizer
+          volumeMounts:
+            - mountPath: /csi
+              name: socket-dir
+        - args:
+            - --csi-address=/csi/csi.sock
+            - --health-port=9808
+          image: registry.k8s.io/sig-storage/livenessprobe:v2.18.0
+          name: liveness-probe
+          volumeMounts:
+            - mountPath: /csi
+              name: socket-dir
+      serviceAccountName: truenas-csi-controller-sa
+      volumes:
+        - emptyDir: {}
+          name: socket-dir
+---
+apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   labels:
@@ -18797,6 +19305,232 @@ spec:
     rollingUpdate:
       maxUnavailable: 10%
 ---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-csi-node
+  namespace: truenas-csi
+spec:
+  selector:
+    matchLabels:
+      app: truenas-csi-node
+  template:
+    metadata:
+      annotations:
+        checksum/config: 6e1809d5cf25c4e013502c8e77c2583936499809c896e2ee230f3abc43257bef
+      labels:
+        app: truenas-csi-node
+        app.kubernetes.io/instance: truenas-csi
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: truenas-csi
+        app.kubernetes.io/part-of: truenas-csi
+        app.kubernetes.io/version: 1.4.0
+        helm.sh/chart: truenas-csi-1.4.0
+    spec:
+      containers:
+        - args:
+            - --endpoint=$(CSI_ENDPOINT)
+            - --node-id=$(NODE_ID)
+            - --mode=node
+            - --v=4
+          env:
+            - name: CSI_ENDPOINT
+              value: unix:///csi/csi.sock
+            - name: TRUENAS_URL
+              valueFrom:
+                configMapKeyRef:
+                  key: truenasURL
+                  name: truenas-csi-config
+            - name: TRUENAS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: api-key
+                  name: truenas-api-credentials
+            - name: TRUENAS_DEFAULT_POOL
+              valueFrom:
+                configMapKeyRef:
+                  key: defaultPool
+                  name: truenas-csi-config
+            - name: TRUENAS_NFS_SERVER
+              valueFrom:
+                configMapKeyRef:
+                  key: nfsServer
+                  name: truenas-csi-config
+            - name: TRUENAS_ISCSI_PORTAL
+              valueFrom:
+                configMapKeyRef:
+                  key: iscsiPortal
+                  name: truenas-csi-config
+            - name: TRUENAS_NVMEOF_PORTAL
+              valueFrom:
+                configMapKeyRef:
+                  key: nvmeofPortal
+                  name: truenas-csi-config
+                  optional: true
+            - name: TRUENAS_ISCSI_IQN_BASE
+              valueFrom:
+                configMapKeyRef:
+                  key: iscsiIQNBase
+                  name: truenas-csi-config
+                  optional: true
+            - name: TRUENAS_INSECURE_SKIP_VERIFY
+              valueFrom:
+                configMapKeyRef:
+                  key: truenasInsecure
+                  name: truenas-csi-config
+                  optional: true
+            - name: TRUENAS_METRICS_ADDR
+              valueFrom:
+                configMapKeyRef:
+                  key: nodeMetricsAddr
+                  name: truenas-csi-config
+                  optional: true
+            - name: HTTP_PROXY
+              valueFrom:
+                configMapKeyRef:
+                  key: httpProxy
+                  name: truenas-csi-config
+                  optional: true
+            - name: HTTPS_PROXY
+              valueFrom:
+                configMapKeyRef:
+                  key: httpsProxy
+                  name: truenas-csi-config
+                  optional: true
+            - name: NO_PROXY
+              valueFrom:
+                configMapKeyRef:
+                  key: noProxy
+                  name: truenas-csi-config
+                  optional: true
+            - name: NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          image: ghcr.io/truenas/truenas-csi:v1.4.0
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - mkdir -p /run/lock/iscsi && mv /usr/sbin/iscsiadm /usr/sbin/iscsiadm.orig 2>/dev/null; printf '#!/bin/sh\nexport PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nexec nsenter --mount=/host/proc/1/ns/mnt -- iscsiadm "$@"\n' > /usr/sbin/iscsiadm && chmod +x /usr/sbin/iscsiadm; nsenter --mount=/host/proc/1/ns/mnt -- modprobe nvme_tcp 2>/dev/null || true; nsenter --mount=/host/proc/1/ns/mnt -- modprobe nvme_fabrics 2>/dev/null || true; test -x /usr/sbin/iscsiadm
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /healthz
+              port: 9808
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          name: csi-node
+          resources:
+            limits:
+              cpu: 200m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - mountPath: /csi
+              name: plugin-dir
+            - mountPath: /var/lib/kubelet
+              mountPropagation: Bidirectional
+              name: kubelet-dir
+            - mountPath: /dev
+              name: device-dir
+            - mountPath: /lib/modules
+              name: modules-dir
+              readOnly: true
+            - mountPath: /etc/iscsi
+              mountPropagation: Bidirectional
+              name: iscsi-dir
+            - mountPath: /var/lib/iscsi
+              mountPropagation: Bidirectional
+              name: iscsi-lib
+            - mountPath: /var/lib/truenas-csi
+              name: connector-dir
+            - mountPath: /host
+              mountPropagation: Bidirectional
+              name: host-root
+        - args:
+            - --csi-address=$(ADDRESS)
+            - --kubelet-registration-path=$(DRIVER_REG_SOCK_PATH)
+            - --v=5
+          env:
+            - name: ADDRESS
+              value: /csi/csi.sock
+            - name: DRIVER_REG_SOCK_PATH
+              value: /var/lib/kubelet/plugins/csi.truenas.io/csi.sock
+          image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.16.0
+          name: csi-node-driver-registrar
+          volumeMounts:
+            - mountPath: /csi
+              name: plugin-dir
+            - mountPath: /registration
+              name: registration-dir
+        - args:
+            - --csi-address=/csi/csi.sock
+            - --health-port=9808
+          image: registry.k8s.io/sig-storage/livenessprobe:v2.18.0
+          name: liveness-probe
+          volumeMounts:
+            - mountPath: /csi
+              name: plugin-dir
+      hostIPC: true
+      hostNetwork: true
+      hostPID: true
+      priorityClassName: system-node-critical
+      serviceAccountName: truenas-csi-node-sa
+      tolerations:
+        - operator: Exists
+      volumes:
+        - hostPath:
+            path: /var/lib/kubelet/plugins_registry/
+            type: DirectoryOrCreate
+          name: registration-dir
+        - hostPath:
+            path: /var/lib/kubelet/plugins/csi.truenas.io/
+            type: DirectoryOrCreate
+          name: plugin-dir
+        - hostPath:
+            path: /var/lib/kubelet
+            type: Directory
+          name: kubelet-dir
+        - hostPath:
+            path: /dev
+          name: device-dir
+        - hostPath:
+            path: /lib/modules
+            type: Directory
+          name: modules-dir
+        - hostPath:
+            path: /etc/iscsi
+            type: Directory
+          name: iscsi-dir
+        - hostPath:
+            path: /var/lib/iscsi
+            type: DirectoryOrCreate
+          name: iscsi-lib
+        - hostPath:
+            path: /var/lib/truenas-csi
+            type: DirectoryOrCreate
+          name: connector-dir
+        - hostPath:
+            path: /
+            type: Directory
+          name: host-root
+---
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -19488,6 +20222,19 @@ spec:
     metadata:
       name: traefik-oidc-credentials
       namespace: traefik
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: truenas-api-credentials
+  namespace: truenas-csi
+spec:
+  encryptedData:
+    api-key: AgB+xu8NgM6rZLoft24BdtuyFeam6JABXUuFbbgLc+FZrZ6V0PFHdg0zMreTE8N5OltlD6Ah5OLqDFBxHh7KzwgcYrnJ0FjuHryDb+hD/yOl8Xqf8cWMJicf47LXVsTjPUVtFxF1v2ZSrJRG8rdC+hsM+jyHxLQqJgWfc9EMHgSnMruXKUtXrZgvcj38OMmSV1T8cgQTL/jjWcdUeHkHbDhxrN7/8AJHkwmfC1euRqYFVi0iz/SaSDV9sgNKrlEKUn742XcUzIQ3WyXbM3B+yUsluoU8IUVf9N2G8jrGF5WC8ev97ePTSRvSQFbOwOcVRz92HCjyN6VrBTb6kPKFYLTNXQS0D9HD6SepG3mTdK3estjgm4pMpJl2BB68CBw7xMpnK4MUBNS9NneBz+vE1hKOEKpihoygsXvMI/K1QwUCBT+3ijKY38oHETwR3hpb4CIYgoX5Wtu4Cz6lI4CPUmmeA+/oQbxoc8WoeoVgT8zxKkbK67l4K9gRvvSegCOfawJwMxurD0VyVGpI+VA6V6wo0M4jXBCqKmggIzrLwPFE7+puJI/t4B1L/mXgI3+rGl5v4RI2Lm3oDjUdhMn7l4fvUFXtW/NWNzwD6/morbC0wPEUQRKk8meiITiphgNHRabMkVZggPlLnmSqKWax7zb+8E4evziRL/ssljK3FhzV+62+JNNNVwC4yHGlfuszht//e6EHX7VBorqHJ1pLFEG44Htof9y/d72/SeMwhOAZbQKToHysomGLUjIkoNO2AT9LUP7QtYm04zpi9ZCJIRazaf0=
+  template:
+    metadata:
+      name: truenas-api-credentials
+      namespace: truenas-csi
 ---
 apiVersion: cdi.kubevirt.io/v1beta1
 kind: CDI
@@ -21867,6 +22614,40 @@ metadata:
 spec:
   forProvider:
     realm: homelab
+---
+apiVersion: snapshot.storage.k8s.io/v1
+deletionPolicy: Retain
+driver: csi.truenas.io
+kind: VolumeSnapshotClass
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: truenas-snapshotclass
+  namespace: truenas-csi
+---
+apiVersion: storage.k8s.io/v1
+kind: CSIDriver
+metadata:
+  labels:
+    app.kubernetes.io/instance: truenas-csi
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: truenas-csi
+    app.kubernetes.io/part-of: truenas-csi
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: truenas-csi-1.4.0
+  name: csi.truenas.io
+spec:
+  attachRequired: true
+  fsGroupPolicy: File
+  podInfoOnMount: true
+  volumeLifecycleModes:
+    - Persistent
+    - Ephemeral
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
