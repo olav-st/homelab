@@ -1,0 +1,18 @@
+truenas:
+  url: wss://truenas-homelab.local
+  existingSecret: truenas-api-credentials
+  existingSecretKey: api-key
+  defaultPool: cold
+  insecureSkipTLS: true
+
+storageClasses:
+  - name: truenas-iscsi
+    allowVolumeExpansion: true
+    parameters:
+      protocol: iscsi
+      fsType: ext4
+      compression: lz4
+
+volumeSnapshotClass:
+  enabled: true
+  deletionPolicy: Retain

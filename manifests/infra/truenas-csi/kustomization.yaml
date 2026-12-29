@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: truenas-csi
+
+resources:
+  - namespace.yaml
+  - secrets.yaml
+
+helmCharts:
+  - name: truenas-csi
+    releaseName: truenas-csi
+    repo: https://raw.githubusercontent.com/truenas/truenas-csi/master/charts
+    version: 1.4.0
+    includeCRDs: true
+    valuesFile: values.yaml

@@ -23,3 +23,4 @@ resources:
   - ./sablier
   - ./sealed-secrets
   - ./traefik
+  - ./truenas-csi
