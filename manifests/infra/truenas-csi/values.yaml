@@ -6,7 +6,7 @@ truenas:
   insecureSkipTLS: true
 
 storageClasses:
-  - name: truenas-iscsi
+  - name: truenas-cold
     allowVolumeExpansion: true
     parameters:
       protocol: iscsi
