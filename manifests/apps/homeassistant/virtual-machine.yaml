@@ -19,7 +19,7 @@ spec:
           cores: 2
         resources:
           requests:
-            memory: 4G
+            memory: 2G
         firmware:
           bootloader:
             efi:
