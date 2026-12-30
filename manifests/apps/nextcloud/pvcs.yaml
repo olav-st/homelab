@@ -10,3 +10,4 @@ spec:
     requests:
       storage: 400Gi
   storageClassName: truenas-warm
+  volumeName: pvc-b5d41d7f-f883-413b-b567-17f58aacb796
