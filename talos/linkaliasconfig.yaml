@@ -1,0 +1,5 @@
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: lan0
+selector:
+  match: glob("9c:6b:00:5f:3f:19", mac(link.hardware_addr))
