@@ -11780,6 +11780,7 @@ spec:
   resources:
     requests:
       storage: 1Gi
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -13146,7 +13147,7 @@ spec:
         checksum/configmaps: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
         checksum/mariadb: 09c85576cb45b1eecd1467732b11ea8fa3363b0105c465f02a6ad64991521d52
         checksum/mongodb: 09c85576cb45b1eecd1467732b11ea8fa3363b0105c465f02a6ad64991521d52
-        checksum/persistence: 5b7e2997f5115aa9dc45eb6fe2e99e0af23477a80946023487724641a28bc2df
+        checksum/persistence: 03b8377b83fe2132aec0cc9efbd8547e34732d87072a43c7be94a6bdaa2d47da
         checksum/redis: 013343a028cbb3f7e08f4ba7522702dd98e52632c688641074b0b1db3df29894
         checksum/secrets: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
         checksum/services: 7a621b3d13b2222ce184ed3ef381a35786f30f3dd9a51898ba79b8e04a1ff64f
