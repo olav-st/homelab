@@ -19,3 +19,13 @@ variable "sealed_secrets_key" {
   type      = string
   sensitive = true
 }
+
+variable "truenas_iscsi_user" {
+  type    = string
+  default = "kubernetes"
+}
+
+variable "truenas_iscsi_secret" {
+  type      = string
+  sensitive = true
+}

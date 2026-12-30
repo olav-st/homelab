@@ -7,4 +7,6 @@ module "bootstrap" {
 
   sealed_secrets_cert = var.sealed_secrets_cert
   sealed_secrets_key  = var.sealed_secrets_key
+  
+  truenas_iscsi_secret = var.truenas_iscsi_secret
 }

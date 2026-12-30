@@ -20,3 +20,18 @@ resource "truenas_service" "iscsitarget" {
   enabled = true
   running = true
 }
+
+resource "truenas_iscsi_global" "config" {
+  basename    = "iqn.2015-12.ninja.olav.homelab"
+  listen_port = 3260
+}
+
+resource "truenas_iscsi_portal" "kubernetes" {
+  comment = "Kubernetes iSCSI portal"
+
+  listen = [
+    {
+      ip = "0.0.0.0"
+    }
+  ]
+}

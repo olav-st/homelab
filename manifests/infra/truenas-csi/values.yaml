@@ -5,10 +5,4 @@ truenas:
   defaultPool: cold
   insecureSkipTLS: true
 
-storageClasses:
-  - name: truenas-cold
-    allowVolumeExpansion: true
-    parameters:
-      protocol: iscsi
-      fsType: ext4
-      compression: lz4
+storageClasses: {} # Created by Terraform
