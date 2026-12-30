@@ -11719,8 +11719,7 @@ spec:
   resources:
     requests:
       storage: 1Gi
-  storageClassName: longhorn-static
-  volumeName: aria2-config
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11733,8 +11732,7 @@ spec:
   resources:
     requests:
       storage: 1Gi
-  storageClassName: longhorn-static
-  volumeName: bambustudio-config
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11747,8 +11745,7 @@ spec:
   resources:
     requests:
       storage: 10Gi
-  storageClassName: longhorn-static
-  volumeName: bambustudio-library
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11761,8 +11758,7 @@ spec:
   resources:
     requests:
       storage: 10Gi
-  storageClassName: longhorn-static
-  volumeName: fileflows-data
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11796,8 +11792,7 @@ spec:
   resources:
     requests:
       storage: 10Gi
-  storageClassName: longhorn-static
-  volumeName: gitea
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11810,8 +11805,7 @@ spec:
   resources:
     requests:
       storage: 5Gi
-  storageClassName: longhorn-static
-  volumeName: hermes-agent-data
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11827,9 +11821,8 @@ spec:
   resources:
     requests:
       storage: 32Gi
-  storageClassName: longhorn-static
+  storageClassName: truenas-warm
   volumeMode: Block
-  volumeName: homeassistant-vm-disk
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11842,8 +11835,7 @@ spec:
   resources:
     requests:
       storage: 150Gi
-  storageClassName: longhorn-static
-  volumeName: immich-library
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11856,8 +11848,7 @@ spec:
   resources:
     requests:
       storage: 10Gi
-  storageClassName: longhorn-static
-  volumeName: jellyfin-config
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11876,7 +11867,7 @@ spec:
   resources:
     requests:
       storage: 1Gi
-  storageClassName: longhorn-static
+  storageClassName: truenas-warm
   volumeName: netbird-management
 ---
 apiVersion: v1
@@ -11890,8 +11881,7 @@ spec:
   resources:
     requests:
       storage: 400Gi
-  storageClassName: longhorn-static
-  volumeName: nextcloud-data
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11904,8 +11894,7 @@ spec:
   resources:
     requests:
       storage: 10Gi
-  storageClassName: longhorn-static
-  volumeName: open-webui
+  storageClassName: truenas-cold
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -11918,8 +11907,7 @@ spec:
   resources:
     requests:
       storage: 50Gi
-  storageClassName: longhorn-static
-  volumeName: pingvinshare
+  storageClassName: truenas-cold
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -22468,9 +22456,8 @@ spec:
     pvcTemplate:
       accessModes:
         - ReadWriteOnce
-      storageClassName: longhorn-static
-      volumeName: gitea-postgresql
-    size: 5G
+      storageClassName: truenas-warm
+    size: 5Gi
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
@@ -22504,9 +22491,8 @@ spec:
     pvcTemplate:
       accessModes:
         - ReadWriteOnce
-      storageClassName: longhorn-static
-      volumeName: immich-postgresql
-    size: 5G
+      storageClassName: truenas-cold
+    size: 5Gi
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
@@ -22544,9 +22530,9 @@ spec:
     pvcTemplate:
       accessModes:
         - ReadWriteOnce
-      storageClassName: longhorn-static
+      storageClassName: truenas-warm
       volumeName: nextcloud-postgresql
-    size: 5G
+    size: 5Gi
 ---
 apiVersion: pubip.olav.ninja/v1
 kind: PublicIPUpdater
