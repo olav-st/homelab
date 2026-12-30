@@ -82,7 +82,6 @@ management:
     enabled: true
     size: 1Gi
     storageClass: truenas-warm
-    existingPVName: netbird-management
 
 signal:
   image:
