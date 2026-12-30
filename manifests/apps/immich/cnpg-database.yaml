@@ -30,9 +30,8 @@ spec:
         - CREATE EXTENSION IF NOT EXISTS "earthdistance" CASCADE;
 
   storage:
-    size: 5G
+    size: 5Gi
     pvcTemplate:
-      storageClassName: longhorn-static
-      volumeName: immich-postgresql
+      storageClassName: truenas-cold
       accessModes:
         - ReadWriteOnce

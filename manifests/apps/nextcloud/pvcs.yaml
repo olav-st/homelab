@@ -4,10 +4,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: nextcloud-data
 spec:
-  volumeName: nextcloud-data
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
       storage: 400Gi
-  storageClassName: longhorn-static
+  storageClassName: truenas-cold

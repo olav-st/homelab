@@ -4,10 +4,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: hermes-agent-data
 spec:
-  volumeName: hermes-agent-data
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
       storage: 5Gi
-  storageClassName: longhorn-static
+  storageClassName: truenas-cold

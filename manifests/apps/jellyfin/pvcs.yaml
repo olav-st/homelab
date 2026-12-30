@@ -4,10 +4,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: jellyfin-config
 spec:
-  volumeName: jellyfin-config
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
       storage: 10Gi
-  storageClassName: longhorn-static
+  storageClassName: truenas-cold

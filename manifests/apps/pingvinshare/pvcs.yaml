@@ -4,10 +4,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: pingvinshare
 spec:
-  volumeName: pingvinshare
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
       storage: 50Gi
-  storageClassName: longhorn-static
+  storageClassName: truenas-cold

@@ -4,10 +4,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: open-webui
 spec:
-  volumeName: open-webui
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
       storage: 10Gi
-  storageClassName: longhorn-static
+  storageClassName: truenas-cold

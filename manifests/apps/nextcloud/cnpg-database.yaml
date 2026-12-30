@@ -13,9 +13,9 @@ spec:
       database: nextcloud
       owner: nextcloud
   storage:
-    size: 5G
+    size: 5Gi
     pvcTemplate:
-      storageClassName: longhorn-static
+      storageClassName: truenas-warm
       volumeName: nextcloud-postgresql
       accessModes:
         - ReadWriteOnce

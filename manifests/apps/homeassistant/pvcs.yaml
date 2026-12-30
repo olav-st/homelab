@@ -8,9 +8,8 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
-  storageClassName: longhorn-static
+  storageClassName: truenas-warm
   volumeMode: Block
-  volumeName: homeassistant-vm-disk
   resources:
     requests:
       storage: 32Gi

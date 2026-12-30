@@ -4,10 +4,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: immich-library
 spec:
-  volumeName: immich-library
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
       storage: 150Gi
-  storageClassName: longhorn-static
+  storageClassName: truenas-cold

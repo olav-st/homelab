@@ -4,10 +4,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: gitea
 spec:
-  volumeName: gitea
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
       storage: 10Gi
-  storageClassName: longhorn-static
+  storageClassName: truenas-cold

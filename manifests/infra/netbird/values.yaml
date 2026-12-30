@@ -81,7 +81,7 @@ management:
   persistentVolume:
     enabled: true
     size: 1Gi
-    storageClass: longhorn-static
+    storageClass: truenas-warm
     existingPVName: netbird-management
 
 signal:

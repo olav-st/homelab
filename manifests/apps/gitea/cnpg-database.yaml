@@ -13,9 +13,8 @@ spec:
       database: gitea
       owner: gitea
   storage:
-    size: 5G
+    size: 5Gi
     pvcTemplate:
-      storageClassName: longhorn-static
-      volumeName: gitea-postgresql
+      storageClassName: truenas-warm
       accessModes:
         - ReadWriteOnce
