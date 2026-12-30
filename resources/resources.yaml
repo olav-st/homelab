@@ -11744,7 +11744,7 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 10Gi
+      storage: 25Gi
   storageClassName: truenas-cold
 ---
 apiVersion: v1
