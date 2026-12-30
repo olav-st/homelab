@@ -15,6 +15,19 @@ resource "truenas_pool" "cold" {
   }
 }
 
+resource "truenas_pool" "warm" {
+  name     = "warm"
+  topology = {
+    data = [
+      { type = "STRIPE", disks = ["CS0BN97851130BU67"] },
+    ]
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
 resource "truenas_service" "iscsitarget" {
   name    = "iscsitarget"
   enabled = true
