@@ -1,4 +1,5 @@
+# Talos generates a KubeletConfig document by default. Delete it so the
+# legacy .machine.kubelet settings (needed for extraMounts) do not conflict.
 apiVersion: v1alpha1
 kind: KubeletConfig
-extraArgs:
-  rotate-server-certificates: true
+$patch: delete
