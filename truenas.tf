@@ -2,6 +2,31 @@ resource "truenas_network_config" "config" {
   hostname = "truenas-homelab"
 }
 
+resource "truenas_network_interface" "enp1s0" {
+  name      = "enp1s0"
+  type      = "PHYSICAL"
+  ipv4_dhcp = true
+}
+
+resource "truenas_network_interface" "enp2s0" {
+  name      = "enp2s0"
+  type      = "PHYSICAL"
+  ipv4_dhcp = false
+
+  aliases = [
+    {
+      type    = "INET"
+      address = "169.254.1.1" # link-local address
+      netmask = 16
+    },
+    {
+      type    = "INET6"
+      address = "fe80::1"
+      netmask = 64
+    }
+  ]
+}
+
 resource "truenas_pool" "cold" {
   name     = "cold"
   topology = {

@@ -1,5 +1,5 @@
 truenas:
-  url: wss://truenas-homelab.local
+  url: wss://169.254.1.1
   existingSecret: truenas-api-credentials
   existingSecretKey: api-key
   defaultPool: cold

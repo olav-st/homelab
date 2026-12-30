@@ -1,0 +1,7 @@
+apiVersion: v1alpha1
+kind: LinkConfig
+name: storage0 
+up: true
+addresses:
+    - address: 169.254.1.2/16 # link-local address
+    - address: fe80::2/64

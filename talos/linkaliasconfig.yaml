@@ -3,3 +3,9 @@ kind: LinkAliasConfig
 name: lan0
 selector:
   match: glob("9c:6b:00:5f:3f:19", mac(link.hardware_addr))
+---
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: storage0
+selector:
+  match: glob("00:a0:c9:a1:27:0d", mac(link.hardware_addr))
