@@ -9,4 +9,4 @@ spec:
   resources:
     requests:
       storage: 400Gi
-  storageClassName: truenas-cold
+  storageClassName: truenas-warm
