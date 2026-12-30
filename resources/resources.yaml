@@ -208,28 +208,6 @@ kind: Namespace
 metadata:
   name: truenas-csi
 ---
-allowVolumeExpansion: true
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  annotations:
-    storageclass.kubernetes.io/is-default-class: "false"
-  labels:
-    app.kubernetes.io/instance: truenas-csi
-    app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/name: truenas-csi
-    app.kubernetes.io/part-of: truenas-csi
-    app.kubernetes.io/version: 1.4.0
-    helm.sh/chart: truenas-csi-1.4.0
-  name: truenas-cold
-parameters:
-  compression: lz4
-  fsType: ext4
-  protocol: iscsi
-provisioner: csi.truenas.io
-reclaimPolicy: Delete
-volumeBindingMode: Immediate
----
 apiVersion: v1
 kind: ServiceAccount
 metadata:
