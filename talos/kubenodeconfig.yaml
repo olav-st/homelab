@@ -6,11 +6,6 @@ annotations:
         {
             "path":"/var/lib/longhorn",
             "allowScheduling":true
-        },
-        {
-            "name": "longhorn-extra",
-            "path":"/var/mnt/longhorn-extra",
-            "allowScheduling":true
         }
     ]
 labels:
