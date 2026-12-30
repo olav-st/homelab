@@ -10064,7 +10064,7 @@ data:
   nfsServer: ""
   nvmeofPortal: ""
   truenasInsecure: "true"
-  truenasURL: wss://truenas-homelab.local
+  truenasURL: wss://169.254.1.1
 kind: ConfigMap
 metadata:
   labels:
@@ -16824,7 +16824,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 6e1809d5cf25c4e013502c8e77c2583936499809c896e2ee230f3abc43257bef
+        checksum/config: 28a2e3e83624acbcf1485cc9cbc89c540ab4c63e7e22e4024b23f45d49bd8970
       labels:
         app: truenas-csi-controller
         app.kubernetes.io/instance: truenas-csi
@@ -19306,7 +19306,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 6e1809d5cf25c4e013502c8e77c2583936499809c896e2ee230f3abc43257bef
+        checksum/config: 28a2e3e83624acbcf1485cc9cbc89c540ab4c63e7e22e4024b23f45d49bd8970
       labels:
         app: truenas-csi-node
         app.kubernetes.io/instance: truenas-csi
