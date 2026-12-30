@@ -11869,7 +11869,6 @@ spec:
     requests:
       storage: 1Gi
   storageClassName: truenas-warm
-  volumeName: netbird-management
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
