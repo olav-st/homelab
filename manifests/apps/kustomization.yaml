@@ -6,7 +6,6 @@ resources:
   - ./bambustudio
   - ./fileflows
   - ./gitea
-  - ./hermes-agent
   - ./homeassistant
   - ./immich
   - ./jellyfin

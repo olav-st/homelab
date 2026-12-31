@@ -50,19 +50,40 @@ typesense:
 
 machine-learning:
   enabled: true
-  resources:
-    requests:
-      cpu: 10m
-      memory: 2Gi
-    limits:
-      cpu: 1
-      ephemeral-storage: 10Gi
-  probes:
-    liveness:
-      spec:
-        initialDelaySeconds: 120
+  controllers:
+    main:
+      containers:
+        main:
+          env:
+            MACHINE_LEARNING_MAX_BATCH_SIZE__OCR: "1"
+            MACHINE_LEARNING_MODEL_ARENA: "false"
+            MACHINE_LEARNING_MODEL_INTRA_OP_THREADS: "1"
+            MACHINE_LEARNING_MODEL_TTL: "60"
+            MACHINE_LEARNING_REQUEST_THREADS: "1"
+            MACHINE_LEARNING_WORKERS: "1"
+          resources:
+            requests:
+              cpu: 10m
+              memory: 256Mi
+            limits:
+              cpu: 1
+              ephemeral-storage: 10Gi
+              memory: 1536Mi
 
 server:
+  controllers:
+    main:
+      containers:
+        main:
+          env:
+            CPU_CORES: "2"
+            NODE_OPTIONS: "--max-old-space-size=512"
+            VIPS_CONCURRENCY: "1"
+          resources:
+            requests:
+              memory: 512Mi
+            limits:
+              memory: 1024Mi
   route:
     main:
       enabled: true
