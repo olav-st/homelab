@@ -4,4 +4,3 @@ namespace: default
 
 resources:
   - energisk-cache-prime.yaml
-  - wakeup-deployments.yaml

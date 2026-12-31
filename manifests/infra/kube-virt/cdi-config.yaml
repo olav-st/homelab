@@ -4,7 +4,7 @@ metadata:
   name: cdi
 spec:
   config:
-    scratchSpaceStorageClass: longhorn
+    scratchSpaceStorageClass: truenas-warm
     podResourceRequirements:
       requests:
         cpu: "10m"

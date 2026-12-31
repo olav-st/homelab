@@ -20,6 +20,10 @@ resource "kubernetes_storage_class_v1" "truenas_cold" {
 resource "kubernetes_storage_class_v1" "truenas_warm" {
   metadata {
     name = "truenas-warm"
+
+    annotations = {
+      "storageclass.kubernetes.io/is-default-class" = "true"
+    }
   }
 
   storage_provisioner    = "csi.truenas.io"
