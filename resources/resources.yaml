@@ -21059,7 +21059,7 @@ spec:
     pvcTemplate:
       accessModes:
         - ReadWriteOnce
-      storageClassName: truenas-cold
+      storageClassName: truenas-warm
     size: 5Gi
 ---
 apiVersion: postgresql.cnpg.io/v1
@@ -21078,6 +21078,10 @@ spec:
       timezone: Europe/Oslo
   priorityClassName: system-cluster-critical
   storage:
+    pvcTemplate:
+      accessModes:
+        - ReadWriteOnce
+      storageClassName: truenas-warm
     size: 5Gi
 ---
 apiVersion: postgresql.cnpg.io/v1
