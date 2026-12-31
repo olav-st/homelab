@@ -6,9 +6,13 @@ resources:
   - cnpg-database.yaml
   - namespace.yaml
   - middleware.yaml
+  - middleware-sablier.yaml
   - oidc-client.yaml
   - pvcs.yaml
   - secrets.yaml
+
+patches:
+  - path: patches/add-sablier-labels-valkey.yaml
 
 helmCharts:
   - name: gitea

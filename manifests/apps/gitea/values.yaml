@@ -70,6 +70,23 @@ gatewayAPI:
       parentRefs:
         - namespace: traefik
           name: internal
+      rules:
+        - matches:
+            - path:
+                type: PathPrefix
+                value: /
+          backendRefs:
+            - group: ""
+              kind: Service
+              name: gitea-http
+              port: 3000
+              weight: 1
+          filters:
+            - type: ExtensionRef
+              extensionRef:
+                group: traefik.io
+                kind: Middleware
+                name: sablier
     tcpRoute:
       enabled: true
       parentRefs:
@@ -113,3 +130,8 @@ valkey-cluster:
 # to make sure that volumes are available when new pod starts
 strategy:
   type: Recreate
+
+deployment:
+  labels:
+    sablier.enable: "true"
+    sablier.group: gitea

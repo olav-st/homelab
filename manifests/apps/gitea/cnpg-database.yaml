@@ -3,6 +3,9 @@ kind: Cluster
 metadata:
   name: gitea-postgresql
   namespace: gitea
+  labels:
+    sablier.enable: "true"
+    sablier.group: gitea
 spec:
   instances: 1
   postgresql:

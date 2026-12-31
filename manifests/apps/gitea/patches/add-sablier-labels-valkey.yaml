@@ -1,0 +1,8 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  namespace: gitea
+  name: gitea-valkey-primary
+  labels:
+    sablier.enable: "true"
+    sablier.group: gitea
