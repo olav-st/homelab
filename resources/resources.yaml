@@ -61,11 +61,6 @@ metadata:
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: hermes-agent
----
-apiVersion: v1
-kind: Namespace
-metadata:
   name: homeassistant
 ---
 apiVersion: v1
@@ -379,16 +374,6 @@ metadata:
     helm.sh/chart: valkey-3.0.31
   name: gitea-valkey-primary
   namespace: gitea
----
-apiVersion: v1
-automountServiceAccountToken: true
-kind: ServiceAccount
-metadata:
-  labels:
-    app.kubernetes.io/instance: hermes-agent
-    app.kubernetes.io/name: hermes-agent
-  name: hermes-agent
-  namespace: hermes-agent
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -10051,29 +10036,6 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  labels:
-    app.kubernetes.io/instance: hermes-agent
-    app.kubernetes.io/name: hermes-agent
-  name: hermes-agent
-  namespace: hermes-agent
-spec:
-  ports:
-    - name: api
-      port: 8096
-      protocol: TCP
-      targetPort: api
-    - name: dashboard
-      port: 9119
-      protocol: TCP
-      targetPort: dashboard
-  selector:
-    app.kubernetes.io/instance: hermes-agent
-    app.kubernetes.io/name: hermes-agent
-  type: ClusterIP
----
-apiVersion: v1
-kind: Service
-metadata:
   name: homeassistant
   namespace: homeassistant
 spec:
@@ -10975,19 +10937,6 @@ spec:
   resources:
     requests:
       storage: 10Gi
-  storageClassName: truenas-cold
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: hermes-agent-data
-  namespace: hermes-agent
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 5Gi
   storageClassName: truenas-cold
 ---
 apiVersion: v1
@@ -12787,85 +12736,6 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels:
-    app.kubernetes.io/instance: hermes-agent
-    app.kubernetes.io/name: hermes-agent
-  name: hermes-agent
-  namespace: hermes-agent
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app.kubernetes.io/instance: hermes-agent
-      app.kubernetes.io/name: hermes-agent
-  strategy:
-    type: Recreate
-  template:
-    metadata:
-      labels:
-        app.kubernetes.io/instance: hermes-agent
-        app.kubernetes.io/name: hermes-agent
-    spec:
-      containers:
-        - env:
-            - name: API_SERVER_ENABLED
-              value: "true"
-            - name: API_SERVER_KEY
-              valueFrom:
-                secretKeyRef:
-                  key: apiServerKey
-                  name: hermes-agent-secrets
-            - name: AGENT_BROWSER_ARGS
-              value: --no-sandbox,--disable-dev-shm-usage
-            - name: HERMES_UID
-              value: "1000"
-            - name: HERMES_GID
-              value: "1000"
-            - name: HERMES_DASHBOARD
-              value: "1"
-            - name: HERMES_DASHBOARD_OIDC_ISSUER
-              value: https://keycloak.homelab.olav.ninja/realms/homelab
-            - name: HERMES_DASHBOARD_OIDC_CLIENT_ID
-              value: hermes-agent
-            - name: HERMES_DASHBOARD_PUBLIC_URL
-              value: https://hermes.homelab.olav.ninja
-          image: nousresearch/hermes-agent:v2026.9.24
-          imagePullPolicy: IfNotPresent
-          livenessProbe:
-            initialDelaySeconds: 10
-            tcpSocket:
-              port: dashboard
-          name: hermes-agent
-          ports:
-            - containerPort: 8642
-              name: api
-              protocol: TCP
-            - containerPort: 9119
-              name: dashboard
-              protocol: TCP
-          readinessProbe:
-            initialDelaySeconds: 10
-            tcpSocket:
-              port: dashboard
-          resources:
-            requests:
-              cpu: 100m
-              memory: 2048Mi
-          securityContext: {}
-          stdin: true
-          tty: true
-          volumeMounts:
-            - mountPath: /opt/data
-              name: data
-      serviceAccountName: hermes-agent
-      volumes:
-        - name: data
-          persistentVolumeClaim:
-            claimName: hermes-agent-data
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
   annotations:
     values-checksum: c6f57088af1da1c31f10788879129b7b510bf929f8fb3be4f6594a9f0629acc5
   labels:
@@ -13010,6 +12880,18 @@ spec:
               value: /cache/huggingface-xet
             - name: IMMICH_MACHINE_LEARNING_URL
               value: http://immich-machine-learning:3003
+            - name: MACHINE_LEARNING_MAX_BATCH_SIZE__OCR
+              value: "1"
+            - name: MACHINE_LEARNING_MODEL_ARENA
+              value: "false"
+            - name: MACHINE_LEARNING_MODEL_INTRA_OP_THREADS
+              value: "1"
+            - name: MACHINE_LEARNING_MODEL_TTL
+              value: "60"
+            - name: MACHINE_LEARNING_REQUEST_THREADS
+              value: "1"
+            - name: MACHINE_LEARNING_WORKERS
+              value: "1"
             - name: MPLCONFIGDIR
               value: /cache/matplotlib-config
             - name: REDIS_HOSTNAME
@@ -13041,9 +12923,14 @@ spec:
             timeoutSeconds: 1
           resources:
             limits:
+              cpu: 1
+              ephemeral-storage: 10Gi
               gpu.intel.com/i915: 1
+              memory: 1536Mi
             requests:
+              cpu: 10m
               gpu.intel.com/i915: 1
+              memory: 256Mi
           startupProbe:
             failureThreshold: 60
             httpGet:
@@ -13099,6 +12986,8 @@ spec:
       automountServiceAccountToken: false
       containers:
         - env:
+            - name: CPU_CORES
+              value: "2"
             - name: DB_HOSTNAME
               value: immich-postgresql-rw
             - name: DB_PASSWORD
@@ -13115,8 +13004,12 @@ spec:
               value: /config/immich-config.yaml
             - name: IMMICH_MACHINE_LEARNING_URL
               value: http://immich-machine-learning:3003
+            - name: NODE_OPTIONS
+              value: --max-old-space-size=512
             - name: REDIS_HOSTNAME
               value: immich-valkey
+            - name: VIPS_CONCURRENCY
+              value: "1"
           image: ghcr.io/immich-app/immich-server:v3.4.3
           imagePullPolicy: IfNotPresent
           livenessProbe:
@@ -13143,8 +13036,10 @@ spec:
           resources:
             limits:
               gpu.intel.com/i915: 1
+              memory: 1024Mi
             requests:
               gpu.intel.com/i915: 1
+              memory: 512Mi
           startupProbe:
             failureThreshold: 30
             httpGet:
@@ -18661,19 +18556,6 @@ spec:
 apiVersion: bitnami.com/v1alpha1
 kind: SealedSecret
 metadata:
-  name: hermes-agent-secrets
-  namespace: hermes-agent
-spec:
-  encryptedData:
-    apiServerKey: AgCGj90RbThWSO5EutOnUFUh8lxAqLvQCWn2Uu5bs8wP0UiyaQ1tjYQ+wYW7aihFAlBgQVqPC1HtX9iDjbWXOvKzTRo70YvLJPfoBjyiIjNJNNb//Ljuv8ayG42xsraSFbwZFSsDD/+Q/e8TVmS9mxpdH8/29h2eJ0/PEY6mx2EWJP8u1oETSgk28J6PZFmq/42btFAKs7NzW4Rj8A0MtktU/b6FWyX3u+WAhjl3N8uQ3gyiquk/dH0wiUET91oWPqyfOdTs6+q0iXtdUsOP5X4M9AhpQOwu0Xim6seThKpk+qrUId0MTiAFSDDQaepzyHYn8mTkoVE7Y5tILm1Uwo3ILWuuQI/pFSbGuwudP3F0GX8DYol5MO9Kixig9rYl6G3wrQylQoInyaE71TbPsIwUZcrh2ETwdc8pRqyaLqVlmHzn7eqWWzJsdCqS26Jp7Ay+UG+bHolFnOlWoRhcOjEKgOHyBh/MfcovC7Y3QXbOSGTdETuKaAXk1AdG52T3GAz0yvqv7obfWxEoz/oThEZcmvizIlT8kHtx9DTyBhcksO88iCbmwQcQ5jOYT+AbjyzVg+SZ5T2SLes8HCzs4CMtLRhojPcwUhcTdKQoIqIPDB/wl/eJHaHKFgSIh9q7wnCAKx/CJEuTzIeK9h/VIOMHMhR+sa3MxOEkYN6CI7byJlUaTT2XTFBjIN3KwQ9tZnPAmp+8B0G0HFaO1B8zBaQhw31Ils1jT3UK
-  template:
-    metadata:
-      name: hermes-agent-secrets
-      namespace: hermes-agent
----
-apiVersion: bitnami.com/v1alpha1
-kind: SealedSecret
-metadata:
   name: immich-config
   namespace: immich
 spec:
@@ -19717,37 +19599,6 @@ spec:
             kind: Middleware
             name: sablier
           type: ExtensionRef
-      matches:
-        - path:
-            type: PathPrefix
-            value: /
----
-apiVersion: gateway.networking.k8s.io/v1
-kind: HTTPRoute
-metadata:
-  annotations:
-    gethomepage.dev/description: AI Agent
-    gethomepage.dev/enabled: "true"
-    gethomepage.dev/group: Applications
-    gethomepage.dev/icon: si-hermes
-    gethomepage.dev/name: Hermes
-  labels:
-    app.kubernetes.io/instance: hermes-agent
-    app.kubernetes.io/name: hermes-agent
-  name: hermes-agent
-  namespace: hermes-agent
-spec:
-  hostnames:
-    - hermes.homelab.olav.ninja
-  parentRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: internal
-      namespace: traefik
-  rules:
-    - backendRefs:
-        - name: hermes-agent
-          port: 9119
       matches:
         - path:
             type: PathPrefix
