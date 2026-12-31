@@ -13,5 +13,5 @@ spec:
       database: keycloak
       owner: keycloak
   storage:
-    size: 5G
+    size: 5Gi
   priorityClassName: system-cluster-critical # Because many other apps depend on Keycloak when starting up
