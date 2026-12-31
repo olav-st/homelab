@@ -21078,7 +21078,7 @@ spec:
       timezone: Europe/Oslo
   priorityClassName: system-cluster-critical
   storage:
-    size: 5G
+    size: 5Gi
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
