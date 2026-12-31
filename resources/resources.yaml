@@ -16236,7 +16236,11 @@ spec:
             - name: KC_HOSTNAME
               value: keycloak.homelab.olav.ninja
             - name: JAVA_OPTS_APPEND
-              value: -Djgroups.dns.query=keycloak-keycloakx-headless
+              value: -Djgroups.dns.query=keycloak-keycloakx-headless -XX:ActiveProcessorCount=2
+            - name: JAVA_OPTS_KC_HEAP
+              value: -XX:InitialRAMPercentage=20 -XX:MinRAMPercentage=40 -XX:MaxRAMPercentage=40
+            - name: MALLOC_ARENA_MAX
+              value: "2"
           envFrom: null
           image: quay.io/keycloak/keycloak:26.8.3
           imagePullPolicy: IfNotPresent
@@ -16267,10 +16271,10 @@ spec:
             timeoutSeconds: 1
           resources:
             limits:
-              memory: 4096Mi
+              memory: 1280Mi
             requests:
               cpu: 200m
-              memory: 1024Mi
+              memory: 512Mi
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
