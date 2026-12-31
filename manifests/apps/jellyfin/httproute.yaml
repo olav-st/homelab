@@ -28,3 +28,9 @@ spec:
       backendRefs:
         - name: jellyfin
           port: 8096
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: sablier

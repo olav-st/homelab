@@ -5,6 +5,7 @@ namespace: jellyfin
 resources:
   - deployment.yaml
   - httproute.yaml
+  - middleware.yaml
   - namespace.yaml
   - oidc-client.yaml
   - pvcs.yaml
