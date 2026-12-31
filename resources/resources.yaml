@@ -13349,6 +13349,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: jellyfin
     app.kubernetes.io/name: jellyfin
+    sablier.enable: "true"
+    sablier.group: jellyfin
   name: jellyfin
   namespace: jellyfin
 spec:
@@ -19844,6 +19846,12 @@ spec:
     - backendRefs:
         - name: jellyfin
           port: 8096
+      filters:
+        - extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: sablier
+          type: ExtensionRef
       matches:
         - path:
             type: PathPrefix
@@ -21272,6 +21280,20 @@ spec:
     permanent: false
     regex: ^(https?://[^/]+)/user/login(\?.*)?$
     replacement: ${1}/user/oauth2/keycloak${2}
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sablier
+  namespace: jellyfin
+spec:
+  plugin:
+    sablier:
+      blocking:
+        timeout: 15m
+      group: jellyfin
+      sablierUrl: http://sablier-sablier.sablier.svc.cluster.local:10000
+      sessionDuration: 1h
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
