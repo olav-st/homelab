@@ -116,7 +116,7 @@ dashboard:
   enabled: true
 
   image:
-    tag: v2.102.1 # renovate: docker=netbirdio/dashboard
+    tag: v2.104.0 # renovate: docker=netbirdio/dashboard
 
   podCommand:
     args:
