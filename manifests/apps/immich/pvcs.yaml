@@ -10,4 +10,3 @@ spec:
     requests:
       storage: 150Gi
   storageClassName: truenas-cold
-  volumeName: pvc-9eac86e2-ff0e-49b8-b4ce-dc2bf05c6c31
