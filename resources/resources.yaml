@@ -14566,6 +14566,8 @@ spec:
               value: "true"
             - name: NB_PROXY_MANAGEMENT_ADDRESS
               value: http://netbird-backend-management.netbird.svc.cluster.local:80
+            - name: NB_PROXY_ALLOW_INSECURE
+              value: "true"
             - name: NB_PROXY_DOMAIN
               value: proxy.homelab.olav.ninja
             - name: NB_PROXY_ACME_CERTIFICATES
