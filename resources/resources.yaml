@@ -12551,6 +12551,8 @@ metadata:
     app.kubernetes.io/name: gitea
     app.kubernetes.io/version: 1.27.0
     helm.sh/chart: gitea-12.7.0
+    sablier.enable: "true"
+    sablier.group: gitea
     version: 1.27.0
   name: gitea
   namespace: gitea
@@ -12574,6 +12576,8 @@ spec:
         app.kubernetes.io/name: gitea
         app.kubernetes.io/version: 1.27.0
         helm.sh/chart: gitea-12.7.0
+        sablier.enable: "true"
+        sablier.group: gitea
         version: 1.27.0
     spec:
       containers:
@@ -15171,6 +15175,8 @@ metadata:
     app.kubernetes.io/name: openwebui-terminals-operator
     app.kubernetes.io/part-of: open-terminal
     helm.sh/chart: terminals-0.7.0
+    sablier.enable: "true"
+    sablier.group: openwebui
   name: openwebui-terminals-operator
   namespace: openwebui
 spec:
@@ -15212,6 +15218,8 @@ metadata:
     app.kubernetes.io/name: openwebui-terminals-orchestrator
     app.kubernetes.io/part-of: open-terminal
     helm.sh/chart: terminals-0.7.0
+    sablier.enable: "true"
+    sablier.group: openwebui
   name: openwebui-terminals-orchestrator
   namespace: openwebui
 spec:
@@ -15965,6 +15973,8 @@ metadata:
     app.kubernetes.io/part-of: valkey
     app.kubernetes.io/version: 8.1.3
     helm.sh/chart: valkey-3.0.31
+    sablier.enable: "true"
+    sablier.group: gitea
   name: gitea-valkey-primary
   namespace: gitea
 spec:
@@ -15991,8 +16001,6 @@ spec:
         helm.sh/chart: valkey-3.0.31
     spec:
       affinity:
-        nodeAffinity: null
-        podAffinity: null
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
             - podAffinityTerm:
@@ -16488,6 +16496,8 @@ metadata:
     app.kubernetes.io/name: open-webui
     app.kubernetes.io/version: 0.13.4
     helm.sh/chart: open-webui-18.4.0
+    sablier.enable: "true"
+    sablier.group: openwebui
   name: openwebui-open-webui
   namespace: openwebui
 spec:
@@ -19693,6 +19703,12 @@ spec:
           name: gitea-http
           port: 3000
           weight: 1
+      filters:
+        - extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: sablier
+          type: ExtensionRef
       matches:
         - path:
             type: PathPrefix
@@ -20074,6 +20090,12 @@ spec:
           name: openwebui-open-webui
           port: 80
           weight: 1
+      filters:
+        - extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: sablier
+          type: ExtensionRef
       matches:
         - path:
             type: PathPrefix
@@ -21017,6 +21039,9 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
+  labels:
+    sablier.enable: "true"
+    sablier.group: gitea
   name: gitea-postgresql
   namespace: gitea
 spec:
@@ -21285,6 +21310,23 @@ apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: sablier
+  namespace: gitea
+spec:
+  plugin:
+    sablier:
+      dynamic:
+        displayName: Gitea
+        refreshFrequency: 5s
+        showDetails: "true"
+        theme: ghost
+      group: gitea
+      sablierUrl: http://sablier-sablier.sablier.svc.cluster.local:10000
+      sessionDuration: 1h
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sablier
   namespace: jellyfin
 spec:
   plugin:
@@ -21308,6 +21350,23 @@ spec:
       group: llm-proxy
       sablierUrl: http://sablier-sablier.sablier.svc.cluster.local:10000
       sessionDuration: 30m
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sablier
+  namespace: openwebui
+spec:
+  plugin:
+    sablier:
+      dynamic:
+        displayName: Open WebUI
+        refreshFrequency: 5s
+        showDetails: "true"
+        theme: ghost
+      group: openwebui
+      sablierUrl: http://sablier-sablier.sablier.svc.cluster.local:10000
+      sessionDuration: 1h
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
