@@ -20,9 +20,6 @@ config:
         - Keycloak:
             - icon: keycloak.png
               href: https://keycloak.homelab.olav.ninja
-        - Longhorn:
-            - icon: longhorn.png
-              href: https://longhorn.homelab.olav.ninja
     - Monitoring:
         - Hubble:
             - icon: mdi-telescope
@@ -34,7 +31,10 @@ config:
         - OpenWrt:
             - icon: openwrt.png
               href: http://192.168.0.1
-        - TrueNAS:
+        - TrueNAS Onsite:
+            - icon: truenas.png
+              href: https://truenas-homelab.local/
+        - TrueNAS Offsite:
             - icon: truenas.png
               href: https://truenas.proxy.homelab.olav.ninja/
     - External:
