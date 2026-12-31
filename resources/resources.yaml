@@ -10572,6 +10572,8 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  annotations:
+    io.cilium/lb-ipam-ips: 192.168.0.93
   name: netbird-proxy
   namespace: netbird
 spec:
@@ -10581,7 +10583,7 @@ spec:
       targetPort: 8443
   selector:
     app: netbird-proxy
-  type: ClusterIP
+  type: LoadBalancer
 ---
 apiVersion: v1
 kind: Service
