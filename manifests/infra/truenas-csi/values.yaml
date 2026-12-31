@@ -2,7 +2,7 @@ truenas:
   url: wss://169.254.1.1
   existingSecret: truenas-api-credentials
   existingSecretKey: api-key
-  defaultPool: cold
+  defaultPool: warm
   insecureSkipTLS: true
 
 storageClasses: {} # Created by Terraform

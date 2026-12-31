@@ -13,7 +13,6 @@ resources:
   - ./homepage
   - ./keycloak
   - ./kube-virt
-  - ./longhorn
   - ./metrics-server
   - ./multus
   - ./netbird

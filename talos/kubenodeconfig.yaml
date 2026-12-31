@@ -1,15 +1,5 @@
 apiVersion: v1alpha1
 kind: KubeNodeConfig
-annotations:
-  node.longhorn.io/default-disks-config: |
-    [
-        {
-            "path":"/var/lib/longhorn",
-            "allowScheduling":true
-        }
-    ]
-labels:
-  node.longhorn.io/create-default-disk: config
 taints:
   node-role.kubernetes.io/control-plane:
     $patch: delete
