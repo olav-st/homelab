@@ -32,6 +32,6 @@ spec:
   storage:
     size: 5Gi
     pvcTemplate:
-      storageClassName: truenas-cold
+      storageClassName: truenas-warm
       accessModes:
         - ReadWriteOnce

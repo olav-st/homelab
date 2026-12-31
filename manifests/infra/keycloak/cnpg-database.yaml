@@ -14,4 +14,8 @@ spec:
       owner: keycloak
   storage:
     size: 5Gi
+    pvcTemplate:
+      storageClassName: truenas-warm
+      accessModes:
+        - ReadWriteOnce
   priorityClassName: system-cluster-critical # Because many other apps depend on Keycloak when starting up
