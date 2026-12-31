@@ -9020,9 +9020,6 @@ data:
       - Keycloak:
         - href: https://keycloak.homelab.olav.ninja
           icon: keycloak.png
-      - Longhorn:
-        - href: https://longhorn.homelab.olav.ninja
-          icon: longhorn.png
     - Monitoring:
       - Hubble:
         - href: https://hubble.homelab.olav.ninja
@@ -9034,7 +9031,10 @@ data:
       - OpenWrt:
         - href: http://192.168.0.1
           icon: openwrt.png
-      - TrueNAS:
+      - TrueNAS Onsite:
+        - href: https://truenas-homelab.local/
+          icon: truenas.png
+      - TrueNAS Offsite:
         - href: https://truenas.proxy.homelab.olav.ninja/
           icon: truenas.png
     - External:
@@ -13681,7 +13681,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   annotations:
-    values-checksum: 9431a05d1731712091b654eda33534265ae8a40a60f419d3857578e722b01427
+    values-checksum: c6f57088af1da1c31f10788879129b7b510bf929f8fb3be4f6594a9f0629acc5
   labels:
     app.kubernetes.io/instance: homepage
     app.kubernetes.io/managed-by: Helm
@@ -13703,7 +13703,7 @@ spec:
     metadata:
       annotations:
         checksum/secrets: 4141e6981f3b767e75a4e744858b9ff414dba5d0ef6afd761f7700061fb6e32e
-        values-checksum: 9431a05d1731712091b654eda33534265ae8a40a60f419d3857578e722b01427
+        values-checksum: c6f57088af1da1c31f10788879129b7b510bf929f8fb3be4f6594a9f0629acc5
       labels:
         app.kubernetes.io/instance: homepage
         app.kubernetes.io/name: homepage
