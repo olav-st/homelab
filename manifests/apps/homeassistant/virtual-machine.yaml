@@ -83,7 +83,7 @@ spec:
             storage: 32Gi
         accessModes:
           - ReadWriteOnce
-        storageClassName: longhorn
+        storageClassName: truenas-warm
       source:
         http:
           url: "https://github.com/home-assistant/operating-system/releases/download/16.0/haos_ova-16.0.qcow2.xz"
