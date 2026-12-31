@@ -20,13 +20,18 @@ extraEnv: |
   - name: JAVA_OPTS_APPEND
     value: >-
       -Djgroups.dns.query={{ include "keycloak.fullname" . }}-headless
+      -XX:ActiveProcessorCount=2
+  - name: JAVA_OPTS_KC_HEAP
+    value: "-XX:InitialRAMPercentage=20 -XX:MinRAMPercentage=40 -XX:MaxRAMPercentage=40"
+  - name: MALLOC_ARENA_MAX
+    value: "2"
 
 resources:
   requests:
     cpu: 200m
-    memory: 1024Mi
+    memory: 512Mi
   limits:
-    memory: 4096Mi
+    memory: 1280Mi
 
 httpRoute:
   enabled: true
