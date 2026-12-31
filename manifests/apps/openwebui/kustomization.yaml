@@ -4,6 +4,7 @@ namespace: openwebui
 
 resources:
   - cilium-netpols.yaml
+  - middleware.yaml
   - namespace.yaml
   - netbird-resources.yaml
   - oidc-client.yaml
@@ -19,4 +20,6 @@ helmCharts:
     valuesFile: values.yaml
 
 patches:
+  - path: patches/add-sablier-labels-terminals-operator.yaml
+  - path: patches/add-sablier-labels-terminals-orchestrator.yaml
   - path: patches/remove-http-redirect-route.yaml

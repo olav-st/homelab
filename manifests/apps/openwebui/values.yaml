@@ -14,6 +14,16 @@ route:
   parentRefs:
     - namespace: traefik
       name: internal
+  filters:
+    - type: ExtensionRef
+      extensionRef:
+        group: traefik.io
+        kind: Middleware
+        name: sablier
+
+extraLabels:
+  sablier.enable: "true"
+  sablier.group: openwebui
 
 pipelines:
   enabled: false
