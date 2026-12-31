@@ -21597,7 +21597,7 @@ spec:
           resources:
             requests:
               storage: 32Gi
-          storageClassName: longhorn
+          storageClassName: truenas-warm
   running: true
   template:
     metadata:
