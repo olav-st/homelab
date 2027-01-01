@@ -6,3 +6,12 @@ resources:
   - https://github.com/kubevirt/containerized-data-importer/releases/download/v1.62.0/cdi-operator.yaml
   - kubevirt-config.yaml
   - cdi-config.yaml
+
+patches:
+  - target:
+      kind: Deployment
+      name: virt-operator
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1

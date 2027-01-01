@@ -4,6 +4,8 @@ metadata:
   name: kubevirt
   namespace: kubevirt
 spec:
+  infra:
+    replicas: 1
   configuration:
     developerConfiguration:
       featureGates:
