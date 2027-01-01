@@ -16,7 +16,7 @@ helmCharts:
     releaseName: openwebui
     namespace: openwebui
     repo: oci://ghcr.io/open-webui/helm-charts
-    version: 18.4.0
+    version: 18.5.0
     valuesFile: values.yaml
 
 patches:
